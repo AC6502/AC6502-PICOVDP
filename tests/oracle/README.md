@@ -3,9 +3,9 @@ Oracle
 
 **Written by `tools/sync-oracle.mjs`. Do not edit anything here by hand**
 (DESIGN.md ground rule 4). A golden that needs to move is re-captured in
-6502-EMULATOR, in a commit of its own, and re-synced here in a commit of its own.
+AC6502-EMULATOR, in a commit of its own, and re-synced here in a commit of its own.
 
-A pinned copy of 6502-EMULATOR's golden checkpoints and the traces of the
+A pinned copy of AC6502-EMULATOR's golden checkpoints and the traces of the
 programs that produced them, from `main` at
 `4088eacb0217c29579ac569125114565651593dc`, `v3.7.1` (2026-11-23T11:10:30-06:00).
 

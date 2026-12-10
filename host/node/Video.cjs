@@ -1,7 +1,7 @@
 'use strict'
 
 /**
- * The core, presented as 6502-EMULATOR's `Video` (DESIGN.md section 4).
+ * The core, presented as AC6502-EMULATOR's `Video` (DESIGN.md section 4).
  *
  * `jest.picovdp.cjs` in the emulator maps `src/core/IO/Video` here and runs
  * `Video.test.ts` unchanged, so this class has that module's public surface and

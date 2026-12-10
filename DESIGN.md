@@ -16,12 +16,12 @@ Where the text below says "this plan" or names a phase, it is speaking from that
 2. Ground Rules
 ---------------
 
-1. **SPEC.md is the specification. `6502-EMULATOR`'s `Video.ts` is the reference
+1. **SPEC.md is the specification. `AC6502-EMULATOR`'s `Video.ts` is the reference
    implementation.** Where firmware and emulator disagree, one of them is wrong,
    and it is decided in the spec first (SPEC §18). Do not encode a behaviour that
    is not written down.
 2. **The spec has three copies, kept in step.** `SPEC.md` here, `docs/VDP-SPEC.md`
-   in `6502-EMULATOR`, and the HTML rendering, `docs/SPEC.html` here, which is
+   in `AC6502-EMULATOR`, and the HTML rendering, `docs/SPEC.html` here, which is
    published from that file to the same artifact URL each time. A change to one is
    a change to all three, made in the same sitting — the emulator's `CLAUDE.md`
    holds that repo to the same rule. `SPEC.md` is canonical: CTest
@@ -32,7 +32,7 @@ Where the text below says "this plan" or names a phase, it is speaking from that
    including: goldens are not edited to pass.
 4. **Goldens belong to the emulator.** This repo holds a pinned copy under
    `tests/oracle/`, written only by `tools/sync-oracle.mjs`, never by hand. A
-   golden that needs to move is re-captured in `6502-EMULATOR`, in a commit of its
+   golden that needs to move is re-captured in `AC6502-EMULATOR`, in a commit of its
    own, and then re-synced here in a commit of its own.
 5. **The core stays portable.** Nothing under `core/` includes a pico-sdk header
    or touches hardware. What the host suite proves about `core/` is then proven
@@ -53,7 +53,7 @@ Where the text below says "this plan" or names a phase, it is speaking from that
     that phase's work to `main` in this repo, titled `Phase N: <phase title>`.
     Its body lists what was done and anything that differs from this plan. Stage
     files by name, never `build/` or other generated output. Emulator work from
-    the same phase is committed in `6502-EMULATOR` on `main`, under that repo's
+    the same phase is committed in `AC6502-EMULATOR` on `main`, under that repo's
     rules. Oracle re-syncs keep their own commits (rule 4). A phase that is not
     green gets no phase commit: report what failed instead. Never push; pushing
     stays the owner's call.
@@ -309,7 +309,7 @@ that faces up and also powers the board. It is specified in `docs/DEBUGLINK.md`
 
 ### What the emulator holds
 
-`6502-EMULATOR/src/tests/goldens/` holds five fixtures and eighteen checkpoints.
+`AC6502-EMULATOR/src/tests/goldens/` holds five fixtures and eighteen checkpoints.
 Since emulator 3.1.0 all five boot `BIOS2.bin`, BIOS 2.0, at 1 MHz; `vdp-font`
 never calls `KernalInit`. The oracle has no BIOS 1.6 boot on this card (the
 emulator's `tms9918a/bios` golden is the other card's).
@@ -362,7 +362,7 @@ and a status poll changes no picture.
 
 | Executor | Drives | Timing | Checks |
 |---|---|---|---|
-| **Reference replay** — `6502-EMULATOR/scripts/replay-trace.mjs` | `Video.ts`, no CPU | exact: ticks to each operation | reproduces the goldens; defines expected reads |
+| **Reference replay** — `AC6502-EMULATOR/scripts/replay-trace.mjs` | `Video.ts`, no CPU | exact: ticks to each operation | reproduces the goldens; defines expected reads |
 | **Host** — `host/node` adapter and `host/replay` CLI | `core/` on macOS | exact | goldens, all 364 Jest tests, fuzz against `Video.ts` |
 | **Injection** — `vdpctl inject` | firmware on a Pico 2 or PRO, via USB | exact: applied at each operation's (frame, line), with a snapshot marker on each golden frame | goldens on silicon, static and dynamic alike |
 | **Bus** — `vdpctl replay` | firmware on the PRO, via the Nano and real pins | untimed | static checkpoints exactly; VRAM reads; timing-independent status |

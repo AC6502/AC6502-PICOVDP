@@ -16,7 +16,7 @@
 //                                        checkpoint's picture judged against its golden (2.0) or the
 //                                        emulator's run of the same ROM on the PICOVDP (1.6)
 //   acectl graphics-1 [--rom bios-2.0|bios-1.6]
-//                                        6502-DOCS v1's graphics-1.asm, against the emulator's picture
+//                                        AC6502-DOCS v1's graphics-1.asm, against the emulator's picture
 //   acectl cart vdp-modes|vdp-layers [--seconds N]
 //                                        the sample cartridge's source from RAM, each checkpoint
 //                                        judged on the captured frame that matches it

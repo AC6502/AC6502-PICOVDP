@@ -15,8 +15,8 @@ can tell.
 
 | | |
 |---|---|
-| **Written by** | `6502-EMULATOR`: `scripts/record-traces.mjs`, through `Video.observer`, during the same run the goldens are captured from |
-| **Reference reader** | `6502-EMULATOR/src/tests/goldens/traces.js`, and its CPU-less replay `scripts/replay-trace.mjs` |
+| **Written by** | `AC6502-EMULATOR`: `scripts/record-traces.mjs`, through `Video.observer`, during the same run the goldens are captured from |
+| **Reference reader** | `AC6502-EMULATOR/src/tests/goldens/traces.js`, and its CPU-less replay `scripts/replay-trace.mjs` |
 | **Read here by** | `tools/lib/trace.mjs` (written from this document), `tools/sync-oracle.mjs`, `tools/fuzz.mjs`, `host/replay` (a reader of its own, in C), `tools/lib/inject.mjs` (`vdpctl inject`); later `vdpctl replay` |
 | **Pinned here in** | `tests/oracle/<fixture>/<fixture>.vdpt.gz`, by `tools/sync-oracle.mjs` only |
 
@@ -70,7 +70,7 @@ not know. Version 1 always has these three:
 
 | Key | Value |
 |---|---|
-| `fixture` | the fixture's name, as in `6502-EMULATOR/src/tests/goldens/fixtures.js` |
+| `fixture` | the fixture's name, as in `AC6502-EMULATOR/src/tests/goldens/fixtures.js` |
 | `emulator` | the emulator commit the trace was recorded at, with `-dirty` appended if the tree had other changes. A fuzzer's trace says `fuzz` |
 | `frequency` | PHI2 in Hz: the tick rate. Every fixture runs at 1,000,000 |
 
@@ -248,7 +248,7 @@ those reads. On silicon the bit is advisory, and the bench does not compare it.
 6. Replaying a Trace
 --------------------
 
-The reference replay, `6502-EMULATOR/src/tests/goldens/traces.js`'s
+The reference replay, `AC6502-EMULATOR/src/tests/goldens/traces.js`'s
 `replayTrace`:
 
 1. Make a card, attach a recorder that writes events as section 3 says, and

@@ -4,7 +4,7 @@
 A custom Video Display Processor for the AC6502 family, implemented in firmware
 on PICO9918 PRO v2.0 hardware.
 
-**Status:** draft 0.5. It is implemented in the emulator — `6502-EMULATOR`'s
+**Status:** draft 0.5. It is implemented in the emulator — `AC6502-EMULATOR`'s
 3.0.0 release, `src/core/IO/Video.ts` — and in firmware, bus and raster
 included, running on a PICO9918 PRO v2.0 (`6502-PICOVDP`), where its timing is
 measured (§3, §6, §14, §18). Draft 0.5 adds the built-in font (§7).
@@ -1525,7 +1525,7 @@ For text, `FONT` already loads the tile set.
 
 | What | Effect |
 |---|---|
-| Graphics II | Programs using it get Graphics I geometry and will draw garbage. `graphics-2.asm` (6502-DOCS, `samples/assembly/`) and the Graphics II part of the documentation's graphics chapter need rewriting. |
+| Graphics II | Programs using it get Graphics I geometry and will draw garbage. `graphics-2.asm` (AC6502-DOCS, `samples/assembly/`) and the Graphics II part of the documentation's graphics chapter need rewriting. |
 | Multicolor mode | Same — Graphics I geometry, wrong picture. `multicolor.asm` in the same place. |
 | 16 KB VRAM wrap | A pointer running off `$3FFF` now continues into `$4000` instead of wrapping to `$0000`. |
 | Register decode | A register number above 7 no longer aliases onto 0–7. The F18A unlock sequence, and `f18a-detect.asm`, write VDP registers instead. |
@@ -1533,7 +1533,7 @@ For text, `FONT` already loads the tile set.
 | Sprites per line | 16 by default, not 4: a program that relied on the fifth sprite vanishing, or on the fifth-sprite flag, sees neither until 17 cover a line — 33 if it raises `SPRLIMIT`. |
 
 Text mode and Graphics I keep working, so the BIOS boots untouched and
-`graphics-1.asm` (6502-DOCS, `samples/assembly/`) still runs. Both should gain a
+`graphics-1.asm` (AC6502-DOCS, `samples/assembly/`) still runs. Both should gain a
 note that they are legacy modes and that Graphics and Full supersede them.
 
 The natural replacement for `graphics-2.asm` is Graphics mode at 1bpp with the
@@ -1752,7 +1752,7 @@ The firmware counts late lines in its debug build.
 ### Build order
 
 1. Register model and VRAM in the emulator (`Video.ts`) — cheap to iterate. *Done:
-   `6502-EMULATOR`'s 3.0.0 release, which implements the whole of this
+   `AC6502-EMULATOR`'s 3.0.0 release, which implements the whole of this
    specification.*
 2. Scanline renderer spike on the RP2350, timed, no bus interface. *Done:
    measured above, with the sprites on core 0.*
@@ -1770,7 +1770,7 @@ Step 4 is the milestone worth reaching first: an unmodified BIOS booting to an
 
 ### The emulator as reference
 
-`6502-EMULATOR`'s `src/core/IO/Video.ts` implements every section of this
+`AC6502-EMULATOR`'s `src/core/IO/Video.ts` implements every section of this
 document, cites them by number, and is held to it by unit tests and by golden
 frames of real programs. Where firmware and emulator disagree, one of them is
 wrong, and it is settled in this document first. Two cartridges written for this

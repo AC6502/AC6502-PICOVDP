@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-// Pin a copy of 6502-EMULATOR's oracle in tests/oracle/ (DESIGN.md section 4).
+// Pin a copy of AC6502-EMULATOR's oracle in tests/oracle/ (DESIGN.md section 4).
 //
 //   node tools/sync-oracle.mjs           copy the goldens and traces, write the manifest
 //   node tools/sync-oracle.mjs --check   check tests/oracle against its manifest (CTest)
@@ -127,7 +127,7 @@ function sync() {
     ? Object.keys(manifest.files).filter((name) => before.files?.[name] !== manifest.files[name])
     : Object.keys(manifest.files)
   const gone = before ? Object.keys(before.files ?? {}).filter((name) => !(name in manifest.files)) : []
-  console.log(`Synced ${files.size} files from 6502-EMULATOR ${commit.slice(0, 12)} (${describe}, ${branch}) into ${relative(REPO, ORACLE)}/.`)
+  console.log(`Synced ${files.size} files from AC6502-EMULATOR ${commit.slice(0, 12)} (${describe}, ${branch}) into ${relative(REPO, ORACLE)}/.`)
   for (const fixture of fixtures) {
     const classes = fixture.checkpoints.map((c) => `${c.name} ${c.class}`).join(', ')
     console.log(`  ${fixture.name}: ${fixture.events} events; ${classes}`)
@@ -176,7 +176,7 @@ function check() {
   if (problems.length) fail(`tests/oracle does not match its manifest:\n  ${problems.join('\n  ')}`)
   const checkpoints = manifest.fixtures.reduce((sum, fixture) => sum + fixture.checkpoints.length, 0)
   console.log(
-    `tests/oracle: ${Object.keys(manifest.files).length} files as synced from 6502-EMULATOR ` +
+    `tests/oracle: ${Object.keys(manifest.files).length} files as synced from AC6502-EMULATOR ` +
       `${manifest.emulator.commit.slice(0, 12)}; ${manifest.fixtures.length} fixtures, ${checkpoints} checkpoints.`
   )
 }
@@ -192,9 +192,9 @@ function readme(manifest) {
 
 **Written by \`tools/sync-oracle.mjs\`. Do not edit anything here by hand**
 (DESIGN.md ground rule 4). A golden that needs to move is re-captured in
-6502-EMULATOR, in a commit of its own, and re-synced here in a commit of its own.
+AC6502-EMULATOR, in a commit of its own, and re-synced here in a commit of its own.
 
-A pinned copy of 6502-EMULATOR's golden checkpoints and the traces of the
+A pinned copy of AC6502-EMULATOR's golden checkpoints and the traces of the
 programs that produced them, from \`${manifest.emulator.branch}\` at
 \`${manifest.emulator.commit}\`${describeOf(manifest)} (${manifest.emulator.committed}).
 

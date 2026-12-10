@@ -15,10 +15,10 @@ so software written for the TMS9918A's text mode still runs, and spends the rest
 of the card's power on things the TMS9918A could never do: 256 colors on screen,
 two scrolling layers, 64 sprites and 64 KB of video memory.
 
-> 📖 **Guide:** [AC6502 Documentation](https://acwright.github.io/6502-DOCS/),
+> 📖 **Guide:** [AC6502 Documentation](https://docs.ac6502.org/),
 > the user's and programmer's guide for the whole family. Its chapters on
-> [the screen](https://acwright.github.io/6502-DOCS/assembly/video) and
-> [the graphics modes](https://acwright.github.io/6502-DOCS/assembly/graphics)
+> [the screen](https://docs.ac6502.org/assembly/video) and
+> [the graphics modes](https://docs.ac6502.org/assembly/graphics)
 > teach this card from a program's side.
 
 ---
@@ -122,7 +122,7 @@ What you need
   VGA dongle.
 - **[`picotool`](https://github.com/raspberrypi/picotool)** 2.x, to flash it.
 
-The [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) runs the same
+The [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) runs the same
 card in software, on the desktop and in the browser: choose 6502-PICOVDP under
 Settings → VIDEO CARD. You can try programs there before you have the hardware.
 
@@ -166,12 +166,12 @@ Programming it
   interrupts, timing and how a program detects the card. It is also rendered as
   a printable datasheet, [docs/SPEC.html](docs/SPEC.html), saved as
   [docs/SPEC.pdf](docs/SPEC.pdf).
-- **The [AC6502 Documentation](https://acwright.github.io/6502-DOCS/)** teaches
+- **The [AC6502 Documentation](https://docs.ac6502.org/)** teaches
   the card step by step, starting from the text screen.
-- **6502-EMULATOR's [docs/MIGRATING.md](https://github.com/acwright/6502-EMULATOR/blob/main/docs/MIGRATING.md)**
+- **AC6502-EMULATOR's [docs/MIGRATING.md](https://github.com/AC6502/AC6502-EMULATOR/blob/main/docs/MIGRATING.md)**
   covers moving a TMS9918A program to this card.
-- **The emulator's [VDP Modes](https://github.com/acwright/6502-EMULATOR/tree/main/samples/vdp-modes)
-  and [VDP Layers](https://github.com/acwright/6502-EMULATOR/tree/main/samples/vdp-layers)
+- **The emulator's [VDP Modes](https://github.com/AC6502/AC6502-EMULATOR/tree/main/samples/vdp-modes)
+  and [VDP Layers](https://github.com/AC6502/AC6502-EMULATOR/tree/main/samples/vdp-layers)
   cartridges** are working assembly examples: one cycles through the four
   display modes, the other scrolls two layers past sprites.
 
@@ -181,7 +181,7 @@ How it was built and tested
 ---------------------------
 
 The card's behavior was written down first, in SPEC.md, and implemented
-twice: once in 6502-EMULATOR's `Video.ts`, in TypeScript, and once here, in C.
+twice: once in AC6502-EMULATOR's `Video.ts`, in TypeScript, and once here, in C.
 The emulator is the reference. Where the two disagree, one of them is wrong,
 and the spec decides which.
 
@@ -219,7 +219,7 @@ Repository layout
 
 | Path | Holds |
 |---|---|
-| `SPEC.md` | The specification. 6502-EMULATOR's `docs/VDP-SPEC.md` is a byte-identical copy, checked by `tools/check-spec.mjs` |
+| `SPEC.md` | The specification. AC6502-EMULATOR's `docs/VDP-SPEC.md` is a byte-identical copy, checked by `tools/check-spec.mjs` |
 | `core/` | Portable C11: everything SPEC.md describes, with no hardware. `vdp.h` is the card; `vdp_debug.h` inspects it |
 | `firmware/` | RP2350 only: `main.c`; `renderer.c`, the card on two cores; `vga/`, pico9918's VGA driver cut down to 640 × 480; `bus.pio` and `bus.c`, the four ports on the pins; `fault.c`, fault records, the watchdog and safe mode; and, in debug builds, `link.c`, `inject.c`, `scenes.c` and `profile.c` |
 | `host/node/` | The core as a Node-API addon, with `Video.cjs` presenting it as the emulator's `Video` |
@@ -276,7 +276,7 @@ Node.
 
 ### The reference from the emulator
 
-The tools find `6502-EMULATOR` at `../../NodeJS/6502-EMULATOR`, or wherever
+The tools find `AC6502-EMULATOR` at `../../NodeJS/AC6502-EMULATOR`, or wherever
 `PICOVDP_EMULATOR` points.
 
 ```sh
@@ -299,7 +299,7 @@ check also proves the file still derives from `v1.6:Chars.asm`.
 
 ### The core against the emulator
 
-Build the `host` preset first. Then, in `6502-EMULATOR`:
+Build the `host` preset first. Then, in `AC6502-EMULATOR`:
 
 ```sh
 PICOVDP_ADDON=/path/to/6502-PICOVDP/host/node/Video.cjs npm run test:picovdp

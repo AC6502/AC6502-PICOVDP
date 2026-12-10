@@ -1,4 +1,4 @@
-; A sample cartridge from 6502-EMULATOR, run from RAM as a .prg.
+; A sample cartridge from AC6502-EMULATOR, run from RAM as a .prg.
 ;
 ; The AC6502 on the bench has no way to put a .crt in its slot, and these two
 ; are self-contained: 1 KB of code at $C000 that calls only KernalInit and

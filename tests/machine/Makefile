@@ -4,16 +4,16 @@
 #
 #   probe.prg       SPEC.md §16's DetectVdp and DetectFont, 10,000 times each
 #   bus.prg         a 6502's tightest accesses, both port pairs
-#   vdp-modes.prg   6502-EMULATOR's VdpModes.crt source, run from RAM (cart.inc)
-#   vdp-layers.prg  6502-EMULATOR's VdpLayers.crt source, run from RAM
-#   graphics-1.prg  6502-DOCS v1's samples/assembly/graphics-1.asm, as it stands
+#   vdp-modes.prg   AC6502-EMULATOR's VdpModes.crt source, run from RAM (cart.inc)
+#   vdp-layers.prg  AC6502-EMULATOR's VdpLayers.crt source, run from RAM
+#   graphics-1.prg  AC6502-DOCS v1's samples/assembly/graphics-1.asm, as it stands
 #
 # Beside each, a .lbl of its labels, which is how acectl finds RESULTS.
 
 REPO     := $(abspath ../..)
 OUT      := $(REPO)/build/machine
-EMULATOR ?= $(abspath $(REPO)/../../NodeJS/6502-EMULATOR)
-DOCS     ?= $(abspath $(REPO)/../../NodeJS/6502-DOCS)
+EMULATOR ?= $(abspath $(REPO)/../../NodeJS/AC6502-EMULATOR)
+DOCS     ?= $(abspath $(REPO)/../../NodeJS/AC6502-DOCS)
 ASM      ?= $(abspath $(REPO)/../../Assembly/AC6502-ASM)
 
 PRGS := probe bus vdp-modes vdp-layers graphics-1

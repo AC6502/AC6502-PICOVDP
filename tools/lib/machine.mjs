@@ -289,7 +289,7 @@ async function scrollVram(ace, problems) {
 // ---- graphics-1.asm ---------------------------------------------------------------
 
 /**
- * 6502-DOCS v1's graphics-1.asm: its picture against the emulator's, the same
+ * AC6502-DOCS v1's graphics-1.asm: its picture against the emulator's, the same
  * .prg on the same ROM; then a key, and BASIC must be back.
  */
 export async function checkGraphics1(ace, { rom = 'bios-2.0', device = DEFAULT_DEVICE, pictures } = {}) {

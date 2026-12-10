@@ -9,7 +9,7 @@
 // everywhere it names one: the masthead, the status line and the footer. The
 // HTML's prose is not compared with SPEC.md's; that stays a review.
 //
-//   PICOVDP_EMULATOR   the emulator checkout, if not ../../NodeJS/6502-EMULATOR
+//   PICOVDP_EMULATOR   the emulator checkout, if not ../../NodeJS/AC6502-EMULATOR
 //                      from this repository
 
 import { existsSync, readFileSync } from 'node:fs'
