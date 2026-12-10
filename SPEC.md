@@ -641,7 +641,7 @@ The card holds a font of its own. Reset puts it in VRAM, and `FONT` (register
 | SHA-256 | `b2adc19efd10870196bad05d84eae51500599935c80f13d608a4f62278260577` |
 
 The bytes are the character set BIOS 1.x keeps in AC6502 ROM at `$B800` and
-uploads to `$0800` (6502-BIOS v1.6, `Chars.asm`). `6502-PICOVDP` holds them as
+uploads to `$0800` (AC6502-BIOS v1.6, `Chars.asm`). `6502-PICOVDP` holds them as
 `fonts/cp437-6x8.bin`. **The hash is normative.** The font is 1bpp, so it works in
 every geometry: in the 8 × 8 ones a glyph sits in the left six pixels of its cell.
 

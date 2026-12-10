@@ -60,7 +60,7 @@ if(PICOVDP_PLATFORM STREQUAL "host")
         add_test(NAME oracle_pinned
             COMMAND ${PICOVDP_NODE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/sync-oracle.mjs --check)
         # fonts/cp437-6x8.bin is the built-in font (SPEC.md §7); its SHA-256 is
-        # normative, and a 6502-BIOS checkout, if present, proves its derivation.
+        # normative, and an AC6502-BIOS checkout, if present, proves its derivation.
         add_test(NAME font_pinned
             COMMAND ${PICOVDP_NODE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/font.mjs --check)
         # SPEC.md is canonical; the emulator's docs/VDP-SPEC.md must match it and

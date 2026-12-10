@@ -2,19 +2,19 @@
 
 // The card's built-in font, fonts/cp437-6x8.bin (SPEC.md §7, "The built-in font").
 //
-//   node tools/font.mjs extract <Chars.asm | -> [out.bin]   derive the font from 6502-BIOS's Chars.asm
+//   node tools/font.mjs extract <Chars.asm | -> [out.bin]   derive the font from AC6502-BIOS's Chars.asm
 //   node tools/font.mjs --check                             check the pinned file (CTest font_pinned)
 //   node tools/font.mjs show [first[-last]]                 draw glyphs as 6 × 8 text, for review
 //
 // The font is font $00: CP437, 256 glyphs of 8 rows, glyph n at offset n × 8,
-// bit 7 the leftmost pixel. Its bytes are exactly the character set 6502-BIOS
+// bit 7 the leftmost pixel. Its bytes are exactly the character set AC6502-BIOS
 // v1.6 uploads to VRAM $0800, and its SHA-256 is normative. `extract` is how
 // the file was made, kept runnable:
 //
 //   git -C ../../Assembly/AC6502-BIOS show v1.6:Chars.asm | node tools/font.mjs extract -
 //
 // --check needs no BIOS checkout: size, SHA-256, and bits 1:0 clear in every
-// row, so each glyph fits a 6-pixel cell. If a 6502-BIOS checkout is found
+// row, so each glyph fits a 6-pixel cell. If an AC6502-BIOS checkout is found
 // (PICOVDP_BIOS, or ../../Assembly/AC6502-BIOS from this repository), it also
 // checks that v1.6:Chars.asm still derives the file and that v1.6:BIOS.bin holds
 // it at $B800.
@@ -92,19 +92,19 @@ function check() {
     problems.push(`${wide.length} row(s) set bit 1 or bit 0, outside the 6-pixel cell: ${at.join(', ')}`)
   }
 
-  let derivation = `no 6502-BIOS checkout at ${BIOS} (set PICOVDP_BIOS), so its derivation was not checked`
+  let derivation = `no AC6502-BIOS checkout at ${BIOS} (set PICOVDP_BIOS), so its derivation was not checked`
   if (existsSync(join(BIOS, '.git'))) {
     try {
       const commit = biosGit('rev-parse', `${BIOS_TAG}^{commit}`).toString().trim()
       const derived = parseCharsAsm(biosGit('show', `${BIOS_TAG}:Chars.asm`).toString('utf8'))
-      if (!derived.equals(font)) problems.push(`6502-BIOS ${BIOS_TAG}:Chars.asm derives different bytes`)
+      if (!derived.equals(font)) problems.push(`AC6502-BIOS ${BIOS_TAG}:Chars.asm derives different bytes`)
       const rom = biosGit('show', `${BIOS_TAG}:BIOS.bin`)
       if (!rom.subarray(BIOS_BIN_OFFSET, BIOS_BIN_OFFSET + FONT_BYTES).equals(font)) {
-        problems.push(`6502-BIOS ${BIOS_TAG}:BIOS.bin does not hold it at offset $${BIOS_BIN_OFFSET.toString(16).toUpperCase()}`)
+        problems.push(`AC6502-BIOS ${BIOS_TAG}:BIOS.bin does not hold it at offset $${BIOS_BIN_OFFSET.toString(16).toUpperCase()}`)
       }
-      derivation = `derived from 6502-BIOS ${BIOS_TAG} (${commit.slice(0, 7)}) Chars.asm, and in its BIOS.bin at $B800`
+      derivation = `derived from AC6502-BIOS ${BIOS_TAG} (${commit.slice(0, 7)}) Chars.asm, and in its BIOS.bin at $B800`
     } catch (error) {
-      problems.push(`6502-BIOS at ${BIOS}: ${error.message.split('\n')[0]}`)
+      problems.push(`AC6502-BIOS at ${BIOS}: ${error.message.split('\n')[0]}`)
     }
   }
 

@@ -15,7 +15,7 @@ import { BLOCK_TOLERANCE, TOLERANCE, calibrate, compareCapture, expectedFrame, l
 import { writePictures } from './inject.mjs'
 
 export const PROGRAMS = join(REPO, 'build', 'machine')
-const HW_SID = 0x40  // HW_PRESENT ($030D) b6, 6502-BIOS BIOS.inc
+const HW_SID = 0x40  // HW_PRESENT ($030D) b6, AC6502-BIOS BIOS.inc
 const ORACLE = join(REPO, 'tests', 'oracle')
 
 /** The frame period Phase 9 measured, and Phase 13 again: 59.94 Hz. */
@@ -195,7 +195,7 @@ function biosReferences(rom, absent = []) {
   return (checkpoint) => taken.get(checkpoint)
 }
 
-/** HW_PRESENT bits ($030D, 6502-BIOS BIOS.inc) of the cards the header lists and the emulator can leave out. */
+/** HW_PRESENT bits ($030D, AC6502-BIOS BIOS.inc) of the cards the header lists and the emulator can leave out. */
 const OPTIONAL_CARDS = [['io4', 0x08, 'CF'], ['io7', 0x40, 'SID']]
 
 /**

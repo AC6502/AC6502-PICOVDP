@@ -153,7 +153,7 @@ same steps for an ACE. In short:
    ends in `VDP`, and `PRINT VSTAT(4);VSTAT(5);VSTAT(6)` prints `172 16 191`.
 
 BIOS 1.x boots on the card unchanged, treating it as a TMS9918A. BIOS 2.x, from
-[6502-BIOS](https://github.com/AC6502/AC6502-BIOS), is written for this card:
+[AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS), is written for this card:
 it uses the built-in font and hardware scrolling, and its BASIC adds `SCREEN`,
 `SPRITE`, `SCROLL`, `LAYER` and `PALETTE` for the new modes.
 
@@ -225,7 +225,7 @@ Repository layout
 | `host/node/` | The core as a Node-API addon, with `Video.cjs` presenting it as the emulator's `Video` |
 | `host/replay/` | `vdp-replay`: replays a trace into the core in pure C and checks each picture against its golden |
 | `host/scene/` | `vdp-scene`: draws the firmware's worst-case test scenes on the desktop, the reference for the board's snapshots |
-| `fonts/` | `cp437-6x8.bin`, the card's built-in font (SPEC §7), from 6502-BIOS v1.6. Checked by `tools/font.mjs` |
+| `fonts/` | `cp437-6x8.bin`, the card's built-in font (SPEC §7), from AC6502-BIOS v1.6. Checked by `tools/font.mjs` |
 | `picovdp-default.*` | The default palette (SPEC §11) as GIMP and JASC palettes, and a reference image |
 | `tests/unit/` | C unit tests, run by CTest |
 | `tests/oracle/` | The emulator's goldens and traces, pinned. Written by `tools/sync-oracle.mjs` only |
@@ -294,7 +294,7 @@ node tools/font.mjs --check           # fonts/cp437-6x8.bin is font $00 (CTest f
 node tools/font.mjs show '$41-$5A'    # glyphs as 6 × 8 text
 ```
 
-With a 6502-BIOS checkout at `../../Assembly/AC6502-BIOS` (or `PICOVDP_BIOS`), the
+With an AC6502-BIOS checkout at `../../Assembly/AC6502-BIOS` (or `PICOVDP_BIOS`), the
 check also proves the file still derives from `v1.6:Chars.asm`.
 
 ### The core against the emulator

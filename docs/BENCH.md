@@ -709,7 +709,7 @@ value is that it is checkable — `kicad-cli sch erc` passes with zero errors an
 zero warnings, and its netlist is the table in section 3.
 
 The `PICO9918 PRO` symbol is the 40-pin DIP TMS9918A pinout, carried over from
-the `Pico9918` symbol in the 6502-ACE project's `6502 Parts` library so the
+the `Pico9918` symbol in the AC6502-ACE project's `6502 Parts` library so the
 bench and the AC6502 card agree pin for pin. Everything else comes from KiCad's
 standard libraries.
 
