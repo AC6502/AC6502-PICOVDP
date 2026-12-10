@@ -24,7 +24,7 @@ Contents
 5. [The Nano Harness](#5-the-nano-harness)
 6. [Video Capture](#6-video-capture)
 7. [Bring-Up Order](#7-bring-up-order)
-8. [What Phase 9 Proves](#8-what-phase-9-proves), and Phases 11 and 12
+8. [What Phase 9 Proves](#8-what-phase-9-proved), and Phases 11 and 12
 9. [The Schematic](#9-the-schematic)
 
 ---
