@@ -6,7 +6,7 @@
 6502-PICOVDP is replacement firmware for the
 [PICO9918 PRO](https://github.com/visrealm/pico9918) v2.0 video card. It turns
 the card into a new video chip designed for the
-[AC6502](https://github.com/acwright/6502-ACE), a family of 65C02 computers.
+[AC6502](https://github.com/AC6502/AC6502-ACE), a family of 65C02 computers.
 
 The PICO9918 PRO is built to stand in for a TMS9918A, the video chip of the
 TI-99/4A, the MSX and the ColecoVision, and its stock firmware copies that chip
@@ -82,7 +82,7 @@ Status
 ------
 
 **Version 1.0.0 is released and tested in a real machine.** The firmware image
-is on the [v1.0.0 release page](https://github.com/acwright/6502-PICOVDP/releases/tag/v1.0.0).
+is on the [v1.0.0 release page](https://github.com/AC6502/AC6502-PICOVDP/releases/tag/v1.0.0).
 It implements SPEC.md draft 0.5.
 
 In an AC6502 ACE, at both 1 MHz and 2 MHz:
@@ -113,9 +113,9 @@ What you need
 - **A PICO9918 PRO v2.0.** It uses an RP2354A (an RP2350 with 2 MB of flash
   built in). The earlier PICO9918 boards, v1.0 to v1.3, use an RP2040 and can't
   run this firmware: [SPEC.md §2](SPEC.md#2-target-hardware) explains why.
-- **An AC6502 to put it in.** The [ACE](https://github.com/acwright/6502-ACE)
-  uses it as its standard video card. A [COB](https://github.com/acwright/6502-COB)
-  with a VGA Card, or a [VCS](https://github.com/acwright/6502-VCS) with an
+- **An AC6502 to put it in.** The [ACE](https://github.com/AC6502/AC6502-ACE)
+  uses it as its standard video card. A [COB](https://github.com/AC6502/AC6502-COB)
+  with a VGA Card, or a [VCS](https://github.com/AC6502/AC6502-VCS) with an
   Output Board, can carry it too. Each machine's README says what its board
   needs.
 - **A VGA monitor.** The firmware drives VGA at 640 × 480, through the PRO's
@@ -131,9 +131,9 @@ Settings → VIDEO CARD. You can try programs there before you have the hardware
 Installing it
 -------------
 
-The [release notes](https://github.com/acwright/6502-PICOVDP/releases/tag/v1.0.0)
+The [release notes](https://github.com/AC6502/AC6502-PICOVDP/releases/tag/v1.0.0)
 have the full steps and the image's checksum, and the ACE README's
-[Video card](https://github.com/acwright/6502-ACE#video-card) section has the
+[Video card](https://github.com/AC6502/AC6502-ACE#video-card) section has the
 same steps for an ACE. In short:
 
 1. **Fit the `MDE1` pin.** Solder one 0.1″ header pin into the PRO's bare
@@ -153,7 +153,7 @@ same steps for an ACE. In short:
    ends in `VDP`, and `PRINT VSTAT(4);VSTAT(5);VSTAT(6)` prints `172 16 191`.
 
 BIOS 1.x boots on the card unchanged, treating it as a TMS9918A. BIOS 2.x, from
-[6502-BIOS](https://github.com/acwright/6502-BIOS), is written for this card:
+[6502-BIOS](https://github.com/AC6502/AC6502-BIOS), is written for this card:
 it uses the built-in font and hardware scrolling, and its BASIC adds `SCREEN`,
 `SPRITE`, `SCROLL`, `LAYER` and `PALETTE` for the new modes.
 
@@ -243,7 +243,7 @@ Repository layout
 Building from source
 --------------------
 
-Most people want the [release image](https://github.com/acwright/6502-PICOVDP/releases/tag/v1.0.0).
+Most people want the [release image](https://github.com/AC6502/AC6502-PICOVDP/releases/tag/v1.0.0).
 This section is for changing the firmware or running its tests.
 
 ### Requirements
@@ -253,7 +253,7 @@ CMake 3.25 or later, Ninja, `picotool` 2.x, Node 22 or later, and PlatformIO
 for the Nano harness.
 
 ```sh
-git clone https://github.com/acwright/6502-PICOVDP.git
+git clone https://github.com/AC6502/AC6502-PICOVDP.git
 cd 6502-PICOVDP
 git submodule update --init
 git -C external/pico-sdk submodule update --init lib/tinyusb
