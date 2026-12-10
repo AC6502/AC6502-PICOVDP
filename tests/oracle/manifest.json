@@ -1,11 +1,11 @@
 {
   "writtenBy": "tools/sync-oracle.mjs — do not edit tests/oracle by hand",
   "emulator": {
-    "repository": "https://github.com/acwright/6502-EMULATOR.git",
+    "repository": "https://github.com/AC6502/AC6502-EMULATOR.git",
     "branch": "main",
-    "commit": "4088eacb0217c29579ac569125114565651593dc",
-    "describe": "v3.7.1",
-    "committed": "2026-11-23T11:10:30-06:00"
+    "commit": "ea360a1b4768688ac98bab99629ed227e2a795a7",
+    "describe": "v3.7.1-10-gea360a1",
+    "committed": "2026-12-10T15:43:54-06:00"
   },
   "traceFormat": 1,
   "fixtures": [
@@ -88,7 +88,7 @@
       "description": "the VDP Modes sample cartridge, one checkpoint per VMODE geometry",
       "trace": "vdp-modes/vdp-modes.vdpt.gz",
       "events": 451728,
-      "recordedAt": "3657a5218f9646028fadb1f51a5025ac9c274347-dirty",
+      "recordedAt": "6967a09d73708fd5a108ceb05026bd2145463638-dirty",
       "checkpoints": [
         {
           "name": "text",
@@ -289,11 +289,11 @@
     "vdp-modes/graphics.json": "ebd26bf237f357f88a06a3110cf193b42b352ceb8851061db88408948a28c021",
     "vdp-modes/graphics.png": "9e66563cd94734b0dca0b3c5680306cc2fe04b6714a22bc7d0e6a43137272f85",
     "vdp-modes/graphics.vram.bin": "6cf558437896f85464edd87c62eb500b40dc6caecaad3eee3c5ddf118fb10f77",
-    "vdp-modes/text.idx.bin": "9a5634f888138e371d67f8b0e15349dd881233e59b08e1254764b49a44da8ee6",
-    "vdp-modes/text.json": "192cb3b774a8fb928e3aa7a165f5602ae662b8c0527eb80980032492bafe0909",
-    "vdp-modes/text.png": "4a8173288c873d866b5636d2022f532b9ba372a44e9b342f7c3ae3ff6e14cf72",
-    "vdp-modes/text.vram.bin": "9c7125583928995d939aad49e14ddc4801b51bf9a62beb1ab7b1b6cd984ed4c5",
-    "vdp-modes/vdp-modes.vdpt.gz": "f1760f4d8093c7c962b5a8c386c726e65a6b3d564c54d4f0fff950eb67f45028",
+    "vdp-modes/text.idx.bin": "2a71459fccd8b9d8ac5e662dbf657179b5fb696e442dc57430551ac0ab8d944c",
+    "vdp-modes/text.json": "85603c48697aa020b52618a4bafe7bb810dfc0d3a0bd734dc4b2f7e3a34a7f34",
+    "vdp-modes/text.png": "2012f0ec6035d93a9a03813ff30cf9d02e1bb2f6574629940639060e3f16fd37",
+    "vdp-modes/text.vram.bin": "1910ce8285b19fee251f14aaa20305360b5e15b81066b8b3b945d2bc29f32a54",
+    "vdp-modes/vdp-modes.vdpt.gz": "5c5a593a6c695b396fd968265f5d07a7a41825f33bb39466844372db1dea6d7d",
     "wizardslab/frame-180.idx.bin": "2d59dfe318788557426062f0bf6b2c9b15935ccd557114d49a5b80a3cc81047e",
     "wizardslab/frame-180.json": "ed70ac8ea2a419cae0a594f4846e34c324687988c5e0ef62c64057687ab2cf4d",
     "wizardslab/frame-180.png": "c8f49e5a66560b8fb23ed78bea9136229a053924f365878d241b52f4e37888cc",

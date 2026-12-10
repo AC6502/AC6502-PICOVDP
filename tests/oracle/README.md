@@ -7,7 +7,7 @@ AC6502-EMULATOR, in a commit of its own, and re-synced here in a commit of its o
 
 A pinned copy of AC6502-EMULATOR's golden checkpoints and the traces of the
 programs that produced them, from `main` at
-`4088eacb0217c29579ac569125114565651593dc`, `v3.7.1` (2026-11-23T11:10:30-06:00).
+`ea360a1b4768688ac98bab99629ed227e2a795a7`, `v3.7.1-10-gea360a1` (2026-12-10T15:43:54-06:00).
 
 - `<fixture>/<checkpoint>.idx.bin` — the frame as 76,800 palette indices, row-major. **The oracle**: compared exactly.
 - `<fixture>/<checkpoint>.vram.bin` — all 64 KB of VRAM at the checkpoint.
