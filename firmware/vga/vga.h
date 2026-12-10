@@ -9,7 +9,7 @@
  *
  */
 
-// 6502-PICOVDP: the driver cut down to VGA 640 x 480, with SPEC §3's raster in
+// AC6502-PICOVDP: the driver cut down to VGA 640 x 480, with SPEC §3's raster in
 // place of pico9918's line requests. The sync program marks the start of every
 // screen line — 262 of them, two VGA lines each, and the odd VGA line after
 // the last — with a PIO interrupt, and the driver calls back into the firmware

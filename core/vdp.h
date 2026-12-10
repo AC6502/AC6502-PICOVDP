@@ -1,4 +1,4 @@
-// 6502-PICOVDP core: all of SPEC.md's behaviour, in portable C11.
+// AC6502-PICOVDP core: all of SPEC.md's behaviour, in portable C11.
 //
 // DESIGN.md section 3. One state structure and no globals, so the host can run
 // many instances; nothing here includes a pico-sdk header or touches hardware

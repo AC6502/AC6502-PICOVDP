@@ -61,7 +61,7 @@ loop:
 ; the program discards any unused bits of rgb data
 
 ; -----------------------------------------------------------------------------
-; vga_hblank - 6502-PICOVDP: horizontal blanking, for STAT3 b1 (SPEC.md §6)
+; vga_hblank - AC6502-PICOVDP: horizontal blanking, for STAT3 b1 (SPEC.md §6)
 ;
 ; The sync program raises START_IRQ as each VGA line's front porch begins. This
 ; raises ON_FLAG to the CPU, counts the blank out — the front porch, sync and

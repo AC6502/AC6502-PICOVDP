@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>6502-PICOVDP</title>
+<title>AC6502-PICOVDP</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap">
 <style>
@@ -401,7 +401,7 @@ footer {
   size: letter;
   margin: 0.55in 0.55in 0.65in;
   font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 7.5pt; color: #78829A;
-  @bottom-left   { content: "6502-PICOVDP \00b7  draft 0.5"; }   /* keep in step with the draft */
+  @bottom-left   { content: "AC6502-PICOVDP \00b7  draft 0.5"; }   /* keep in step with the draft */
   @bottom-center { content: "A.C. Wright Design"; }
   @bottom-right  { content: counter(page) " / " counter(pages); }
 }
@@ -450,7 +450,7 @@ footer {
       <li>Firmware&#8209;only <b>no hardware mod</b></li>
       <li class="hl">Ident byte <b>$AC</b> &middot; STAT4</li>
     </ul>
-    <p class="lede" style="font-size:15px;margin-top:14px"><strong>Status:</strong> draft 0.5. It is implemented in the emulator — <code>AC6502-EMULATOR</code>'s 3.0.0 release, <code>src/core/IO/Video.ts</code> — and in firmware, bus and raster included, running on a PICO9918 PRO v2.0 (<code>6502-PICOVDP</code>), where its timing is measured (§3, §6, §14, §18). Draft 0.5 adds the built-in font (§7). What changed in each draft is listed under <a href="#history">Revision History</a>.</p>
+    <p class="lede" style="font-size:15px;margin-top:14px"><strong>Status:</strong> draft 0.5. It is implemented in the emulator — <code>AC6502-EMULATOR</code>'s 3.0.0 release, <code>src/core/IO/Video.ts</code> — and in firmware, bus and raster included, running on a PICO9918 PRO v2.0 (<code>AC6502-PICOVDP</code>), where its timing is measured (§3, §6, §14, §18). Draft 0.5 adds the built-in font (§7). What changed in each draft is listed under <a href="#history">Revision History</a>.</p>
 
     <div class="facts">
       <div class="fact"><span class="n">256</span><span class="k">Colors</span><span class="was">of 4096 &middot; was 15</span></div>
@@ -503,7 +503,7 @@ footer {
         <h3>What this design provides</h3>
         <div class="tw">
           <table class="t-cmp">
-            <thead><tr><th></th><th>TMS9918A / PICO9918</th><th>6502-PICOVDP</th></tr></thead>
+            <thead><tr><th></th><th>TMS9918A / PICO9918</th><th>AC6502-PICOVDP</th></tr></thead>
             <tbody>
               <tr><td>Display modes</td><td>Text, Graphics I, Graphics II, Multicolor</td><td>Text, Compact, Graphics, Full — plus a legacy submode</td></tr>
               <tr><td>Tile bit depth</td><td>1</td><td>1, 2, 4 or 8, per layer</td></tr>
@@ -996,7 +996,7 @@ footer {
             </tbody>
           </table>
         </div>
-        <p>The bytes are the character set BIOS 1.x keeps in AC6502 ROM at <code>$B800</code> and uploads to <code>$0800</code> (AC6502-BIOS v1.6, <code>Chars.asm</code>). <code>6502-PICOVDP</code> holds them as <code>fonts/cp437-6x8.bin</code>. <strong>The hash is normative.</strong> The font is 1bpp, so it works in every geometry: in the 8 × 8 ones a glyph sits in the left six pixels of its cell.</p>
+        <p>The bytes are the character set BIOS 1.x keeps in AC6502 ROM at <code>$B800</code> and uploads to <code>$0800</code> (AC6502-BIOS v1.6, <code>Chars.asm</code>). <code>AC6502-PICOVDP</code> holds them as <code>fonts/cp437-6x8.bin</code>. <strong>The hash is normative.</strong> The font is 1bpp, so it works in every geometry: in the 8 × 8 ones a glyph sits in the left six pixels of its cell.</p>
         <figure>
           <div class="palwrap">
             <canvas class="glyphs" id="glyphs" width="414" height="498" role="img" aria-label="All 256 glyphs of font $00, CP437 at 6 by 8 pixels, in a 16 by 16 grid by character code."></canvas>
@@ -1377,7 +1377,7 @@ footer {
       <section id="s16">
         <span class="sec-num">Section 16</span>
         <h2>Detection</h2>
-<pre><code><span class="cm">; Returns carry set if a 6502-PICOVDP is fitted</span>
+<pre><code><span class="cm">; Returns carry set if an AC6502-PICOVDP is fitted</span>
 DetectVdp:
   lda VC_STATUS                 <span class="cm">; resynchronize the command flip-flop (§4)</span>
   lda #$04                      <span class="cm">; select STAT4</span>
@@ -1723,7 +1723,7 @@ DetectFont:
       </section>
 
       <footer>
-        <span>6502-PICOVDP &middot; draft 0.5 &middot; implemented in the emulator and in firmware, measured on the PRO</span>
+        <span>AC6502-PICOVDP &middot; draft 0.5 &middot; implemented in the emulator and in firmware, measured on the PRO</span>
         <span>AC6502 family &middot; PICO9918 PRO v2.0</span>
       </footer>
 

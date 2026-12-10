@@ -9,8 +9,8 @@ add_executable(picovdp
 
 set_target_properties(picovdp PROPERTIES SUFFIX .elf)
 
-pico_set_program_name(picovdp "6502-PICOVDP")
-pico_set_program_description(picovdp "6502-PICOVDP video card firmware")
+pico_set_program_name(picovdp "AC6502-PICOVDP")
+pico_set_program_description(picovdp "AC6502-PICOVDP video card firmware")
 pico_set_binary_type(picovdp copy_to_ram)
 pico_generate_pio_header(picovdp ${CMAKE_CURRENT_LIST_DIR}/vga/vga.pio)
 pico_generate_pio_header(picovdp ${CMAKE_CURRENT_LIST_DIR}/bus.pio)

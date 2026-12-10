@@ -1,7 +1,7 @@
 GIMP Palette
 Name: PICOVDP Default
 Columns: 16
-# 6502-PICOVDP default palette - 256 entries, 12-bit RGB (4096 colours)
+# AC6502-PICOVDP default palette - 256 entries, 12-bit RGB (4096 colours)
 # Row 0 TMS9918 | Row 1 grayscale | Rows 2-13 hues at 30 deg | 14 brown | 15 blue-grey
 #
   0   0   0	  0 TMS9918 Transparent

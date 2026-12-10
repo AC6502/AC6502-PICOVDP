@@ -1,4 +1,4 @@
-6502-PICOVDP — Specification
+AC6502-PICOVDP — Specification
 ============================
 
 A custom Video Display Processor for the AC6502 family, implemented in firmware
@@ -6,7 +6,7 @@ on PICO9918 PRO v2.0 hardware.
 
 **Status:** draft 0.5. It is implemented in the emulator — `AC6502-EMULATOR`'s
 3.0.0 release, `src/core/IO/Video.ts` — and in firmware, bus and raster
-included, running on a PICO9918 PRO v2.0 (`6502-PICOVDP`), where its timing is
+included, running on a PICO9918 PRO v2.0 (`AC6502-PICOVDP`), where its timing is
 measured (§3, §6, §14, §18). Draft 0.5 adds the built-in font (§7).
 What changed in each draft is listed under [Revision History](#revision-history).
 
@@ -49,7 +49,7 @@ spends everything else on capability.
 
 **What this design provides**
 
-| | TMS9918A / PICO9918 | 6502-PICOVDP |
+| | TMS9918A / PICO9918 | AC6502-PICOVDP |
 |---|---|---|
 | Display modes | Text, Graphics I, Graphics II, Multicolor | Text, Compact, Graphics, Full — plus a legacy submode |
 | Tile bit depth | 1 | 1, 2, 4 or 8, per layer |
@@ -641,7 +641,7 @@ The card holds a font of its own. Reset puts it in VRAM, and `FONT` (register
 | SHA-256 | `b2adc19efd10870196bad05d84eae51500599935c80f13d608a4f62278260577` |
 
 The bytes are the character set BIOS 1.x keeps in AC6502 ROM at `$B800` and
-uploads to `$0800` (AC6502-BIOS v1.6, `Chars.asm`). `6502-PICOVDP` holds them as
+uploads to `$0800` (AC6502-BIOS v1.6, `Chars.asm`). `AC6502-PICOVDP` holds them as
 `fonts/cp437-6x8.bin`. **The hash is normative.** The font is 1bpp, so it works in
 every geometry: in the 8 × 8 ones a glyph sits in the left six pixels of its cell.
 
@@ -1388,7 +1388,7 @@ it is redundant.
 -------------
 
 ```asm
-; Returns carry set if a 6502-PICOVDP is fitted
+; Returns carry set if an AC6502-PICOVDP is fitted
 DetectVdp:
   lda VC_STATUS                 ; resynchronize the command flip-flop (§4)
   lda #$04                      ; select STAT4

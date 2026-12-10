@@ -70,7 +70,7 @@ export async function textMode(nano, { interrupts = false, colour = 0xf1 } = {})
 export const BLOCK = 0xdb
 
 const LINES = [
-  '6502-PICOVDP BENCH - PHASE 9',
+  'AC6502-PICOVDP BENCH - PHASE 9',
   'TEXT THROUGH THE NANO BUS HARNESS',
   '',
   'THE QUICK BROWN FOX JUMPS OVER THE',

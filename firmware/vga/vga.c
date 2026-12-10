@@ -9,7 +9,7 @@
  *
  */
 
-// 6502-PICOVDP (DESIGN.md Appendix A). Changed from pico9918's src/vga/vga.c:
+// AC6502-PICOVDP (DESIGN.md Appendix A). Changed from pico9918's src/vga/vga.c:
 //
 // - VGA 640 x 480 at 60 Hz only. vga-modes.c's table, the interlaced and SCART
 //   paths, pixel scaling options and the scanline effect are gone.

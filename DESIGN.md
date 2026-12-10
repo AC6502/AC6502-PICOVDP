@@ -1,4 +1,4 @@
-6502-PICOVDP — Design
+AC6502-PICOVDP — Design
 =====================
 
 How the firmware for the video card in [SPEC.md](SPEC.md) is built and checked: the ground

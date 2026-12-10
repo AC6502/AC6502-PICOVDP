@@ -92,7 +92,7 @@ Start:
 
 ; ---- SPEC.md §16, verbatim ---------------------------------------------------
 
-; Returns carry set if a 6502-PICOVDP is fitted
+; Returns carry set if an AC6502-PICOVDP is fitted
 DetectVdp:
   lda VC_STATUS                 ; resynchronize the command flip-flop (§4)
   lda #$04                      ; select STAT4

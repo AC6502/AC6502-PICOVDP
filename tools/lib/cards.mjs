@@ -129,7 +129,7 @@ function palette(w) {
   // Layer 1: the labels.
   w.at(VRAM.L1_NAME)
   w.fill(0, COLS * ROWS)
-  w.text(VRAM.L1_NAME, GRID_X, 2, '6502-PICOVDP PALETTE TEST CARD')
+  w.text(VRAM.L1_NAME, GRID_X, 2, 'AC6502-PICOVDP PALETTE TEST CARD')
   w.text(VRAM.L1_NAME, GRID_X, 4, 'SPEC SECTION 11, ALL 256 ENTRIES')
   w.text(VRAM.L1_NAME, GRID_X, 6, 'COLUMN = STEP, ROW = FAMILY')
   for (let step = 0; step < 16; step++) w.text(VRAM.L1_NAME, GRID_X + 2 * step, 7, HEX[step])
@@ -200,7 +200,7 @@ function dac(w) {
 
   w.at(VRAM.L1_NAME)
   w.fill(0, COLS * ROWS)
-  w.text(VRAM.L1_NAME, BAR_X, 1, '6502-PICOVDP DAC CARD')
+  w.text(VRAM.L1_NAME, BAR_X, 1, 'AC6502-PICOVDP DAC CARD')
   w.text(VRAM.L1_NAME, BAR_X, 3, 'LEVEL')
   for (let level = 0; level < 16; level++) w.text(VRAM.L1_NAME, BAR_X + 2 * level, 4, HEX[level])
   const names = ['RED', 'GRN', 'BLU', 'WHT']

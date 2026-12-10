@@ -1,16 +1,16 @@
-6502-PICOVDP
+AC6502-PICOVDP
 ============
 
-![An AC6502 ACE booting BIOS 2.0 on 6502-PICOVDP, captured from the card's VGA output](docs/results/phase-14/shots/bios-2.0-ok-capture.png)
+![An AC6502 ACE booting BIOS 2.0 on AC6502-PICOVDP, captured from the card's VGA output](docs/results/phase-14/shots/bios-2.0-ok-capture.png)
 
-6502-PICOVDP is replacement firmware for the
+AC6502-PICOVDP is replacement firmware for the
 [PICO9918 PRO](https://github.com/visrealm/pico9918) v2.0 video card. It turns
 the card into a new video chip designed for the
 [AC6502](https://github.com/AC6502/AC6502-ACE), a family of 65C02 computers.
 
 The PICO9918 PRO is built to stand in for a TMS9918A, the video chip of the
 TI-99/4A, the MSX and the ColecoVision, and its stock firmware copies that chip
-faithfully. 6502-PICOVDP keeps the TMS9918A's way of talking to the processor,
+faithfully. AC6502-PICOVDP keeps the TMS9918A's way of talking to the processor,
 so software written for the TMS9918A's text mode still runs, and spends the rest
 of the card's power on things the TMS9918A could never do: 256 colors on screen,
 two scrolling layers, 64 sprites and 64 KB of video memory.
@@ -42,7 +42,7 @@ Contents
 What it does
 ------------
 
-| | TMS9918A, and the stock PICO9918 | 6502-PICOVDP |
+| | TMS9918A, and the stock PICO9918 | AC6502-PICOVDP |
 |---|---|---|
 | Display modes | Text, Graphics I, Graphics II, Multicolor | Text, Compact, Graphics and Full, plus a legacy mode for Graphics I programs |
 | Resolution | 256 × 192 | up to 320 × 240, shown at 640 × 480 VGA |
@@ -123,7 +123,7 @@ What you need
 - **[`picotool`](https://github.com/raspberrypi/picotool)** 2.x, to flash it.
 
 The [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) runs the same
-card in software, on the desktop and in the browser: choose 6502-PICOVDP under
+card in software, on the desktop and in the browser: choose AC6502-PICOVDP under
 Settings → VIDEO CARD. You can try programs there before you have the hardware.
 
 ---
@@ -254,7 +254,7 @@ for the Nano harness.
 
 ```sh
 git clone https://github.com/AC6502/AC6502-PICOVDP.git
-cd 6502-PICOVDP
+cd AC6502-PICOVDP
 git submodule update --init
 git -C external/pico-sdk submodule update --init lib/tinyusb
 ```
@@ -414,7 +414,7 @@ Credits
 
 The PICO9918 and PICO9918 PRO, and the pico9918 firmware they ship with, are
 by Troy Schrapel ([visrealm/pico9918](https://github.com/visrealm/pico9918)).
-6502-PICOVDP reuses pico9918's VGA driver and its bus PIO program, under its
+AC6502-PICOVDP reuses pico9918's VGA driver and its bus PIO program, under its
 MIT license; [THIRD_PARTY.md](THIRD_PARTY.md) lists every file taken and what
 was changed.
 
