@@ -3,9 +3,9 @@
   "emulator": {
     "repository": "https://github.com/AC6502/AC6502-EMULATOR.git",
     "branch": "main",
-    "commit": "ea360a1b4768688ac98bab99629ed227e2a795a7",
-    "describe": "v3.7.1-10-gea360a1",
-    "committed": "2026-12-10T15:43:54-06:00"
+    "commit": "f48c05cbae658f43cbff0a17295a4ef70fbf5d28",
+    "describe": "v3.7.2-1-gf48c05c",
+    "committed": "2026-12-10T16:23:47-06:00"
   },
   "traceFormat": 1,
   "fixtures": [
