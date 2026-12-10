@@ -11,11 +11,11 @@
 // v1.6 uploads to VRAM $0800, and its SHA-256 is normative. `extract` is how
 // the file was made, kept runnable:
 //
-//   git -C ../../Assembly/6502-BIOS show v1.6:Chars.asm | node tools/font.mjs extract -
+//   git -C ../../Assembly/AC6502-BIOS show v1.6:Chars.asm | node tools/font.mjs extract -
 //
 // --check needs no BIOS checkout: size, SHA-256, and bits 1:0 clear in every
 // row, so each glyph fits a 6-pixel cell. If a 6502-BIOS checkout is found
-// (PICOVDP_BIOS, or ../../Assembly/6502-BIOS from this repository), it also
+// (PICOVDP_BIOS, or ../../Assembly/AC6502-BIOS from this repository), it also
 // checks that v1.6:Chars.asm still derives the file and that v1.6:BIOS.bin holds
 // it at $B800.
 //
@@ -29,7 +29,7 @@ import { fileURLToPath } from 'node:url'
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const FONT = join(REPO, 'fonts', 'cp437-6x8.bin')
-const BIOS = resolve(process.env.PICOVDP_BIOS ?? join(REPO, '..', '..', 'Assembly', '6502-BIOS'))
+const BIOS = resolve(process.env.PICOVDP_BIOS ?? join(REPO, '..', '..', 'Assembly', 'AC6502-BIOS'))
 
 /** §7: 256 glyphs × 8 rows. */
 const GLYPHS = 256

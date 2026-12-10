@@ -294,7 +294,7 @@ node tools/font.mjs --check           # fonts/cp437-6x8.bin is font $00 (CTest f
 node tools/font.mjs show '$41-$5A'    # glyphs as 6 × 8 text
 ```
 
-With a 6502-BIOS checkout at `../../Assembly/6502-BIOS` (or `PICOVDP_BIOS`), the
+With a 6502-BIOS checkout at `../../Assembly/AC6502-BIOS` (or `PICOVDP_BIOS`), the
 check also proves the file still derives from `v1.6:Chars.asm`.
 
 ### The core against the emulator
