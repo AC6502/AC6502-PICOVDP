@@ -3,7 +3,7 @@
 //
 // The oracle's fixtures are the emulator's programs, and they are what proves
 // the card draws what SPEC.md says. A bench card proves something else: what
-// reaches the monitor. Its picture is made of large flat areas of known colour,
+// reaches the monitor. Its picture is made of large flat areas of known color,
 // which is what an analog path through the DAC, a VGA-to-HDMI dongle and a
 // capture card can carry without argument — where the oracle's densest frames
 // are detail at every pixel and come back blurred (docs/results/phase-10.md).
@@ -109,7 +109,7 @@ function setup(w, { color }) {
  */
 function palette(w) {
   const GRID_X = 4, GRID_Y = 8   // cells; a swatch is two cells wide and one tall
-  const PAPER = 0x17             // §11 row 1 step 7: mid grey, so a black swatch shows
+  const PAPER = 0x17             // §11 row 1 step 7: mid gray, so a black swatch shows
 
   setup(w, { color: 0xf0 })      // foreground entry 15, backdrop entry 0
   w.reg(REG.L1PAL, 0x00)         // layer 1's nibbles index entries $00-$0F: $F is white
@@ -140,13 +140,13 @@ function palette(w) {
 
 /**
  * The DAC card: each channel's sixteen levels on its own, as bars of 16 x 24
- * pixels, and bands of one-pixel stripes. Flat colour a capture can measure,
+ * pixels, and bands of one-pixel stripes. Flat color a capture can measure,
  * and a picture in which a wrong bit order on GPIO 2-13 is plain to the eye:
  * red and blue swapped turn the top bar blue, a reversed nibble makes a ramp
  * that is not a ramp.
  *
  * It writes its own palette, so nothing here depends on §11's table:
- * entries $00-$0F are red 0-15, $10-$1F green, $20-$2F blue, $30-$3F grey,
+ * entries $00-$0F are red 0-15, $10-$1F green, $20-$2F blue, $30-$3F gray,
  * and the rest are black.
  */
 function dac(w) {

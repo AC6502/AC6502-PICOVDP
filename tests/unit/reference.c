@@ -119,7 +119,7 @@ static void reference_draw_layer(const vdp_t *v, unsigned layer, uint16_t line, 
     const uint8_t *vram = v->render_vram;
     uint8_t control = reg[LREG_CTRL];
     // §9 pins layer 0's depth and attribute source in the legacy submode, and
-    // ignores its index 0 opaque bit: TMS9918 colour 0 is transparent. Layer 1
+    // ignores its index 0 opaque bit: TMS9918 color 0 is transparent. Layer 1
     // is unaffected, so the caller passes VDP_LEGACY_NONE for it.
     bool pinned = legacy != VDP_LEGACY_NONE;
 
@@ -128,7 +128,7 @@ static void reference_draw_layer(const vdp_t *v, unsigned layer, uint16_t line, 
                              : (control & VDP_LXCTRL_ATTR_SOURCE) >> 2;
     bool opaque = !pinned && (control & VDP_LXCTRL_INDEX0_OPAQUE);
     uint8_t palette_high = (uint8_t)((reg[LREG_PAL] & 0x0f) << 4);
-    uint8_t colour = v->render_reg[VDP_REG_COLOR];
+    uint8_t color = v->render_reg[VDP_REG_COLOR];
 
     // §12. Layer 0 is drawn first, over the backdrop, and wins every pixel it
     // writes; layer 1 is judged against it. Where `levels` is NULL nothing on
@@ -190,13 +190,13 @@ static void reference_draw_layer(const vdp_t *v, unsigned layer, uint16_t line, 
             attribute = vram[(uint16_t)(attr_base + pattern * CELL_HEIGHT + row)];
             break;
         default:
-            attribute = depth == VDP_DEPTH_1BPP ? colour : depth == VDP_DEPTH_4BPP ? palette_high >> 4 : 0;
+            attribute = depth == VDP_DEPTH_1BPP ? color : depth == VDP_DEPTH_4BPP ? palette_high >> 4 : 0;
             break;
         }
 
         if (depth == VDP_DEPTH_1BPP) {
             // §8: foreground b7:4, background b3:0, each a 4-bit index into the
-            // sixteen colours LxPAL names. A nibble of 0 is transparent, either
+            // sixteen colors LxPAL names. A nibble of 0 is transparent, either
             // one, unless index 0 is opaque. No priority bit: b6 is half the
             // foreground.
             unsigned foreground = attribute >> 4;
@@ -290,7 +290,7 @@ static void reference_draw_layer(const vdp_t *v, unsigned layer, uint16_t line, 
 
 // §10's attribute byte. The legacy submode reads b3:0 as a palette index and
 // ignores b4-b6.
-#define SPRITE_ATTR_COLOUR 0x0f
+#define SPRITE_ATTR_COLOR 0x0f
 #define SPRITE_ATTR_FLIP_X 0x10
 #define SPRITE_ATTR_FLIP_Y 0x20
 #define SPRITE_ATTR_PRIORITY 0x40
@@ -374,10 +374,10 @@ static void reference_draw_columns(const vdp_t *v, reference_sprline_t *s, int x
 
         // §10's mapping, §8's with SPRPAL for LxPAL: ((SPRPAL x 16 + subpal) x
         // 2^bpp + value) & $FF. In the legacy submode b3:0 is the index itself,
-        // into row 0; colour 0 is invisible but still collides (§9).
-        uint8_t group = (uint8_t)(palette_high | (attributes & SPRITE_ATTR_COLOUR));
+        // into row 0; color 0 is invisible but still collides (§9).
+        uint8_t group = (uint8_t)(palette_high | (attributes & SPRITE_ATTR_COLOR));
         uint8_t group_base = (uint8_t)(group << (1u << depth));
-        bool invisible = pinned && (attributes & SPRITE_ATTR_COLOUR) == 0;
+        bool invisible = pinned && (attributes & SPRITE_ATTR_COLOR) == 0;
         // §12: b6 lifts the sprite above layer 1; legacy sprites stay at level 2.
         uint8_t level = (!pinned && (attributes & SPRITE_ATTR_PRIORITY)) ? VDP_LEVEL_SPRITE_FRONT : VDP_LEVEL_SPRITE;
         uint8_t owner = (uint8_t)(sprite->slot + 1);

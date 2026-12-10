@@ -25,7 +25,7 @@ static uint32_t rnd(void) {
 
 // Beyond the worst cases: every register the renderer reads, at random, and
 // sprites anywhere — off each edge, entering from the top and left, 8 × 8.
-static void randomise(spike_t *s, uint32_t seed) {
+static void randomize(spike_t *s, uint32_t seed) {
     rng = seed * 2654435761u + 1;
     for (int k = 0; k < 2; k++) {
         s->layer[k].enabled = rnd() % 4 != 0;
@@ -199,8 +199,8 @@ int main(int argc, char **argv) {
         spike_scene_build(&ref_v, sc);
         const bool random = i >= nscenes;
         if (random) {
-            randomise(&v, i);
-            randomise(&ref_v, i);
+            randomize(&v, i);
+            randomize(&ref_v, i);
         }
         for (unsigned frame = 0; frame < (random ? 2u : 9u); frame++) {
             spike_scene_frame(&v, frame);

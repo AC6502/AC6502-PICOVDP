@@ -370,7 +370,7 @@ function pointAccesses(pair, address, write) {
 
 /**
  * Accesses grouped into SCRIPT batches for the Nano, each with its expected
- * reads from `reference()`, asked afresh for every access so a resynchronised
+ * reads from `reference()`, asked afresh for every access so a resynchronized
  * run carries on against its new reference.
  */
 export function* batches(reference, accesses, size = SCRIPT_MAX) {
@@ -405,7 +405,7 @@ export function describe(access, pair) {
  * an RST pulse. Every read is compared on the Nano; every `checkEvery` accesses,
  * and at the end of each, the card's VRAM, registers and ports are read over the
  * debug link and compared whole, which catches a lost write that no read
- * happened to see. A mismatch is reported and the run resynchronised from a
+ * happened to see. A mismatch is reported and the run resynchronized from a
  * fresh RST, so one fault is not counted many times.
  */
 export async function runConformance({ nano, link, timings, ops, seed, scripts, checkEvery, paced = false, log = console.log }) {

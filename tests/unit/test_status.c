@@ -348,7 +348,7 @@ TEST(each_port_reads_through_its_own_selector) {
     set_reg(v, STATSEL_A, 4);
     set_reg(v, STATSEL_B, 0);
     CHECK_EQ(0xac, vdp_read(v, 1));
-    CHECK_EQ(0xac, vdp_read(v, 1));  // no acknowledgement from STAT4
+    CHECK_EQ(0xac, vdp_read(v, 1));  // no acknowledgment from STAT4
     CHECK_EQ(0x80, vdp_read(v, 3) & 0x80);
     CHECK_EQ(0, vdp_debug_status(v, 0));  // port B's read cleared it for both
     set_reg(v, STATSEL_A, 0x14);        // b7:4 ignored

@@ -3,7 +3,7 @@
 // One engine for both layers. The layer number picks a register block (§5) and
 // its two §12 levels, and nothing else in here knows which of the two it is
 // drawing. Every mode is a name table mapping cells to patterns, a pattern
-// table of pixels and a source of colour: Graphics I is the per-pattern-group
+// table of pixels and a source of color: Graphics I is the per-pattern-group
 // source, Text is no attribute fetch at all (§9).
 //
 // Reads only the render side (DESIGN.md section 3): render_reg and render_vram,
@@ -100,7 +100,7 @@ static void VDP_HOT(draw_pixels)(const vdp_t *v, unsigned layer, uint16_t line, 
     const uint8_t *vram = v->render_vram;
     uint8_t control = reg[LREG_CTRL];
     // §9 pins layer 0's depth and attribute source in the legacy submode, and
-    // ignores its index 0 opaque bit: TMS9918 colour 0 is transparent. Layer 1
+    // ignores its index 0 opaque bit: TMS9918 color 0 is transparent. Layer 1
     // is unaffected, so the caller passes VDP_LEGACY_NONE for it.
     bool pinned = legacy != VDP_LEGACY_NONE;
 
@@ -109,7 +109,7 @@ static void VDP_HOT(draw_pixels)(const vdp_t *v, unsigned layer, uint16_t line, 
                              : (control & VDP_LXCTRL_ATTR_SOURCE) >> 2;
     bool opaque = !pinned && (control & VDP_LXCTRL_INDEX0_OPAQUE);
     uint8_t palette_high = (uint8_t)((reg[LREG_PAL] & 0x0f) << 4);
-    uint8_t colour = v->render_reg[VDP_REG_COLOR];
+    uint8_t color = v->render_reg[VDP_REG_COLOR];
 
     // §12. Layer 0 is drawn first, over the backdrop, and wins every pixel it
     // writes; layer 1 is judged against it. Where `levels` is NULL nothing on
@@ -172,13 +172,13 @@ static void VDP_HOT(draw_pixels)(const vdp_t *v, unsigned layer, uint16_t line, 
             attribute = vram[(uint16_t)(attr_base + pattern * CELL_HEIGHT + row)];
             break;
         default:
-            attribute = depth == VDP_DEPTH_1BPP ? colour : depth == VDP_DEPTH_4BPP ? palette_high >> 4 : 0;
+            attribute = depth == VDP_DEPTH_1BPP ? color : depth == VDP_DEPTH_4BPP ? palette_high >> 4 : 0;
             break;
         }
 
         if (depth == VDP_DEPTH_1BPP) {
             // §8: foreground b7:4, background b3:0, each a 4-bit index into the
-            // sixteen colours LxPAL names. A nibble of 0 is transparent, either
+            // sixteen colors LxPAL names. A nibble of 0 is transparent, either
             // one, unless index 0 is opaque. No priority bit: b6 is half the
             // foreground.
             unsigned foreground = attribute >> 4;
@@ -262,7 +262,7 @@ static inline __attribute__((always_inline)) void cells(const vdp_t *v, unsigned
     const uint8_t control = reg[LREG_CTRL];
     const bool pinned = legacy != VDP_LEGACY_NONE;
     const uint8_t palette_high = (uint8_t)((reg[LREG_PAL] & 0x0f) << 4);
-    const uint8_t colour = v->render_reg[VDP_REG_COLOR];
+    const uint8_t color = v->render_reg[VDP_REG_COLOR];
     const uint8_t normal = layer_level[layer], front = layer_level_front[layer];
 
     const uint16_t name_base = (uint16_t)(reg[LREG_NAME] << 10);
@@ -281,10 +281,10 @@ static inline __attribute__((always_inline)) void cells(const vdp_t *v, unsigned
 
     // "None" (§8): COLOR at 1bpp; at depth a byte of no flip, priority or bit
     // 8, whose sub-palette is LxPAL at 4bpp and 0 otherwise.
-    const uint8_t none = depth == VDP_DEPTH_1BPP ? colour : depth == VDP_DEPTH_4BPP ? palette_high >> 4 : 0;
+    const uint8_t none = depth == VDP_DEPTH_1BPP ? color : depth == VDP_DEPTH_4BPP ? palette_high >> 4 : 0;
 
     // Whole cells from the one column x0 lands in, the first starting left of
-    // it by its offset into the cell (the half's slack, or its neighbour's
+    // it by its offset into the cell (the half's slack, or its neighbor's
     // columns, which are not the half's).
     const unsigned map_x = (scroll_x + x0) % width;
     unsigned col = map_x / CELL_PIXELS;
@@ -437,7 +437,7 @@ void VDP_HOT(vdp_draw_layer)(const vdp_t *v, unsigned layer, uint16_t line, cons
     const unsigned depth = pinned ? VDP_DEPTH_1BPP : control & VDP_LXCTRL_DEPTH;
     const unsigned source = pinned ? (legacy == VDP_LEGACY_TEXT ? VDP_ATTR_NONE : VDP_ATTR_PER_GROUP)
                                    : (control & VDP_LXCTRL_ATTR_SOURCE) >> 2;
-    // §9: the legacy submode ignores index 0 opaque — TMS9918 colour 0 is transparent.
+    // §9: the legacy submode ignores index 0 opaque — TMS9918 color 0 is transparent.
     const bool opaque = !pinned && (control & VDP_LXCTRL_INDEX0_OPAQUE);
     // §12: layer 0 is drawn first and wins every pixel it writes; layer 1 is
     // judged against the levels there, where levels are kept.

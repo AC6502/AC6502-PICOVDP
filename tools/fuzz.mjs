@@ -8,7 +8,7 @@
 // PICOVDP_ADDON) into one process, feeds both the same seeded stream of port
 // operations and ticks — biased toward the registers, addresses and values that
 // mean something — and compares them. The first divergence prints the seed, is
-// minimised to the shortest operation list that still diverges, and is written
+// minimized to the shortest operation list that still diverges, and is written
 // to DIR (build/fuzz) as that list and, when a trace can hold it, as a
 // docs/TRACE.md trace recorded from Video.ts, ready to become a unit test.
 //
@@ -67,7 +67,7 @@ function main() {
     console.log(`sprites: Video.ts's OVF set ${held.overflow} time(s), COL ${held.collision}, the collision map grew ${held.map}`)
   }
   if (options.scope === 'tiles' || options.scope === 'frames') {
-    console.log(`frames: ${held.frames} compared, ${held.drawn} of them more than one colour`)
+    console.log(`frames: ${held.frames} compared, ${held.drawn} of them more than one color`)
     const depths = (layer) => ['1bpp', '2bpp', '4bpp', '8bpp'].map((name, depth) => `${held.depth[layer][depth]} at ${name}`).join(', ')
     console.log(`  presented with layer 0 enabled in a VMODE mode: ${depths(0)}`)
     console.log(`  presented with layer 1 enabled: ${depths(1)}`)
@@ -79,9 +79,9 @@ function main() {
   }
 
   console.log(`DIVERGED at operation ${found.index}: ${found.what}`)
-  const minimal = minimise(make, ops.slice(0, found.index + 1), options)
+  const minimal = minimize(make, ops.slice(0, found.index + 1), options)
   const last = run(make, minimal, options)
-  console.log(`minimised to ${minimal.length} operation(s): ${last.what}`)
+  console.log(`minimized to ${minimal.length} operation(s): ${last.what}`)
 
   mkdirSync(options.out, { recursive: true })
   const base = join(options.out, `fuzz-${options.seed}`)
@@ -515,7 +515,7 @@ function run(make, ops, { checkEvery, scope }) {
 }
 
 /** Drop chunks of the list, halving, for as long as it still diverges. */
-function minimise(make, ops, options, budgetMs = 30_000) {
+function minimize(make, ops, options, budgetMs = 30_000) {
   const deadline = Date.now() + budgetMs
   let current = ops
   for (let chunk = Math.floor(current.length / 2); chunk >= 1; chunk = Math.floor(chunk / 2)) {

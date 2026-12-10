@@ -236,7 +236,7 @@ export class Nano {
   }
 
   /**
-   * Send a command and wait for its answer, resynchronising once if nothing
+   * Send a command and wait for its answer, resynchronizing once if nothing
    * comes back. A dropped byte leaves the Nano hunting for the next `NB`, so
    * one clean retry recovers where a second would only pile on.
    */

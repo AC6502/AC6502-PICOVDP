@@ -269,7 +269,7 @@ TEST(over_the_palette_window) {
 }
 
 // §15: a reset cancels a pending load.
-TEST(cancelled_by_reset) {
+TEST(canceled_by_reset) {
     vdp_t *v = card_with(0x1000, 0xff);
     set_reg(v, L0PAT, 0x02);
     set_reg(v, FONT, 0x00);
@@ -371,7 +371,7 @@ TEST(an_access_elsewhere_does_not) {
 }
 
 // A load the latch has begun came before a reset that follows it: RST finishes
-// it rather than cancelling it (§15 cancels loads still pending).
+// it rather than canceling it (§15 cancels loads still pending).
 TEST(a_reset_after_the_latch_finishes_it) {
     vdp_t *v = begun_with_both();
     vdp_reset(v, false);
@@ -435,7 +435,7 @@ int main(int argc, char **argv) {
     RUN(sampled_replaced_and_reserved);
     RUN(ports_untouched);
     RUN(over_the_palette_window);
-    RUN(cancelled_by_reset);
+    RUN(canceled_by_reset);
     RUN(copied_after_the_latch_a_step_at_a_time);
     RUN(an_access_that_reaches_it_copies_its_chunk);
     RUN(an_access_elsewhere_does_not);

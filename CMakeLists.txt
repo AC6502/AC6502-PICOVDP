@@ -11,7 +11,7 @@ option(PICOVDP_SANITIZE "AddressSanitizer and UBSan (host only)" OFF)
 
 if(PICOVDP_PLATFORM STREQUAL "rp2350")
     # The SDK is pinned as a submodule at 2.1.1 (risk 11); it must be
-    # initialised before project().
+    # initialized before project().
     set(PICO_SDK_PATH ${CMAKE_CURRENT_LIST_DIR}/external/pico-sdk)
     if(NOT EXISTS ${PICO_SDK_PATH}/pico_sdk_init.cmake)
         message(FATAL_ERROR "external/pico-sdk is missing: git submodule update --init && git -C external/pico-sdk submodule update --init lib/tinyusb")

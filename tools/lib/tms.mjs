@@ -56,14 +56,14 @@ export const TEXT = {
 
 /**
  * Put the chip into text mode. `interrupts` enables the vblank interrupt (R1
- * bit 5), `colour` is foreground in the high nibble, backdrop in the low.
+ * bit 5), `color` is foreground in the high nibble, backdrop in the low.
  */
-export async function textMode(nano, { interrupts = false, colour = 0xf1 } = {}) {
+export async function textMode(nano, { interrupts = false, color = 0xf1 } = {}) {
   await setRegister(nano, 0, 0x00)                                   // M3 = 0
   await setRegister(nano, 1, 0xd0 | (interrupts ? 0x20 : 0x00))      // 16K, display on, M1 = 1
   await setRegister(nano, 2, TEXT.name >> 10)
   await setRegister(nano, 4, TEXT.pattern >> 11)
-  await setRegister(nano, 7, colour)
+  await setRegister(nano, 7, color)
 }
 
 /** A solid 6x8 block in the CP437 font: the registration frame's ink. */

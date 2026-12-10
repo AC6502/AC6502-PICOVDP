@@ -97,7 +97,7 @@ export function emulate(rom, steps, { absent = [] } = {}) {
       for (let i = 0; i < step.length; i++) bytes[i] = machine.peek(step.address + i)
       taken.set(step.peek, bytes)
     } else {
-      throw new Error(`unrecognised step ${JSON.stringify(step)}`)
+      throw new Error(`unrecognized step ${JSON.stringify(step)}`)
     }
   }
   return taken

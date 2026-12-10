@@ -285,7 +285,7 @@ TEST(group_and_row_attributes_at_4bpp) {
     CHECK_EQ(0x43, row[16]);
 
     // Per row: tile 5's row 0 attribute flips it top to bottom, so display line
-    // 0 draws pattern row 7 in row 0's colours; line 7 draws row 7 in its own.
+    // 0 draws pattern row 7 in row 0's colors; line 7 draws row 7 in its own.
     poke(v, L0_NAMES, 5);
     poke(v, (uint16_t)(L0_ATTRS + 5 * 8 + 0), FLIP_Y | 0x09);
     poke(v, (uint16_t)(L0_ATTRS + 5 * 8 + 7), 0x0c);
@@ -367,7 +367,7 @@ TEST(all_seven_levels) {
     for (unsigned c = 0; c < CELLS; c++) CHECK(all(row, 8 * c, 8 * c + 8, cells[c].with));
 
     // A 1bpp layer 1 has no b6 (§8): level 3, under layer 0's level 4, over its
-    // 1. Opaque, coloured by COLOR, whose background nibble is 14: index $6E.
+    // 1. Opaque, colored by COLOR, whose background nibble is 14: index $6E.
     set_reg(v, L1CTRL, ENABLE | OPAQUE | NONE | BPP1);
     set_reg(v, L1PAL, 0x06);
     line_of(v, 0, row);

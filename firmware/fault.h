@@ -5,7 +5,7 @@
 // fed from core 0 only while core 1's renderer and core 0's thread both make
 // progress; when it bites, the next boot writes the record itself. After
 // either, the firmware comes up in safe mode: USB up, the renderer off, every
-// row one colour.
+// row one color.
 
 #pragma once
 

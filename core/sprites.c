@@ -44,7 +44,7 @@
 
 // §10's attribute byte. The legacy submode reads b3:0 as a palette index and
 // ignores b4-b6.
-#define ATTR_COLOUR 0x0f
+#define ATTR_COLOR 0x0f
 #define ATTR_FLIP_X 0x10
 #define ATTR_FLIP_Y 0x20
 #define ATTR_PRIORITY 0x40
@@ -154,7 +154,7 @@ uint8_t VDP_HOT(vdp_sprites_evaluate)(vdp_t *v) {
 // ---- drawing, a word at a time (Phase 8) ----
 //
 // Each side of a line keeps a bitmap of the pixels a sprite has covered — a
-// solid pixel, visible or not — and, where legacy colour 0 sprites can cover
+// solid pixel, visible or not — and, where legacy color 0 sprites can cover
 // without painting, a second of the pixels one has painted. A sprite collides
 // wherever its solid pixels meet the first; it draws only the pixels it newly
 // takes in the second, four to a word. That is §10's rule — a pixel belongs to
@@ -218,7 +218,7 @@ static inline __attribute__((always_inline)) void sprite_row(const uint8_t *vram
                                                              bool pinned, uint16_t table, uint8_t palette_high,
                                                              sprite_row_t *out) {
     const unsigned row_bytes = 1u << depth, pattern_bytes = 8u << depth;
-    const uint8_t group = (uint8_t)(pinned ? (s->attributes & ATTR_COLOUR) : (palette_high | (s->attributes & ATTR_COLOUR)));
+    const uint8_t group = (uint8_t)(pinned ? (s->attributes & ATTR_COLOR) : (palette_high | (s->attributes & ATTR_COLOR)));
     const unsigned half = size == 16 ? s->row >> 3 : 0;
     const uint16_t row_offset = (uint16_t)((s->row & 7) * row_bytes);
     uint32_t w[4] = {0};
@@ -341,8 +341,8 @@ static inline __attribute__((always_inline)) void columns(const vdp_t *v, vdp_ha
             }
         }
 
-        // §9: legacy colour 0 is invisible but still collides.
-        if (pinned && (sprite->attributes & ATTR_COLOUR) == 0) continue;
+        // §9: legacy color 0 is invisible but still collides.
+        if (pinned && (sprite->attributes & ATTR_COLOR) == 0) continue;
 
         // The lowest slot to paint a pixel owns it (§10), even where a layer
         // then outranks it: a sprite behind does not show through.
@@ -431,7 +431,7 @@ void VDP_HOT(vdp_publish_collisions)(vdp_t *v, uint64_t collisions) {
 // DESIGN.md section 3: the picture column the cores divide a row at, on an
 // 8-pixel boundary: core 0 builds the columns left of it, core 1 the rest. The
 // row's cost-weighted mean column — both layers and the expansion, the same for
-// every column, and each sprite at its centre — in one pass and one division.
+// every column, and each sprite at its center — in one pass and one division.
 // The costs are Phase 8's, in cycles on the RP2350 (docs/results/phase-08.md);
 // the firmware moves the column after each row toward the core that finished
 // first. 0, for one core, on a row with no picture.
@@ -452,10 +452,10 @@ int VDP_HOT(vdp_split_choose)(const vdp_t *v) {
     const int span = (int)(sprite_size(reg) << sprite_shift(reg));
     const uint32_t per_sprite = (detailed ? 290 : 200) + 8 * (uint32_t)span;
     for (unsigned i = 0; i < v->sprite_count; i++) {
-        int centre = v->sprite[i].left + span / 2;
-        if (centre < 0) centre = 0;
-        if (centre >= (int)width) centre = (int)width - 1;
-        moment += per_sprite * (uint32_t)centre;
+        int center = v->sprite[i].left + span / 2;
+        if (center < 0) center = 0;
+        if (center >= (int)width) center = (int)width - 1;
+        moment += per_sprite * (uint32_t)center;
         total += per_sprite;
     }
     unsigned split = ((moment / total) + 4) & ~7u;

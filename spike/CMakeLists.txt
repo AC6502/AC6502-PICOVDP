@@ -2,7 +2,7 @@
 #   host:   spike_host, the renderer checked against a per-pixel reference (CTest)
 #   rp2350: picovdp_spike, the renderer timed on core 1 at both clock presets
 
-set(PICOVDP_SPIKE_OPT "" CACHE STRING "Optimisation flag for the timed spike code (empty: the preset's)")
+set(PICOVDP_SPIKE_OPT "" CACHE STRING "Optimization flag for the timed spike code (empty: the preset's)")
 
 if(PICOVDP_PLATFORM STREQUAL "host")
     add_executable(spike_host host_main.c render.c scenes.c)

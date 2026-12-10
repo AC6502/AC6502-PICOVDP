@@ -80,7 +80,7 @@ TEST(the_bios_console) {
 }
 
 // §8, §9: a nibble of 0 is transparent — to the backdrop, here — and the
-// legacy submode ignores L0CTRL b5, which resets set. VMODE's modes honour it.
+// legacy submode ignores L0CTRL b5, which resets set. VMODE's modes honor it.
 TEST(a_nibble_of_zero_is_transparent_unless_index_0_is_opaque) {
     vdp_t *v = new_card();
     uint8_t row[VDP_WIDTH];

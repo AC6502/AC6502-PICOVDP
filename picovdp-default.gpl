@@ -1,8 +1,8 @@
 GIMP Palette
 Name: PICOVDP Default
 Columns: 16
-# AC6502-PICOVDP default palette - 256 entries, 12-bit RGB (4096 colours)
-# Row 0 TMS9918 | Row 1 grayscale | Rows 2-13 hues at 30 deg | 14 brown | 15 blue-grey
+# AC6502-PICOVDP default palette - 256 entries, 12-bit RGB (4096 colors)
+# Row 0 TMS9918 | Row 1 grayscale | Rows 2-13 hues at 30 deg | 14 brown | 15 blue-gray
 #
   0   0   0	  0 TMS9918 Transparent
   0   0   0	  1 TMS9918 Black
@@ -244,19 +244,19 @@ Columns: 16
 238 204 187	237 Brown 13
 238 221 204	238 Brown 14
 255 238 238	239 Brown 15
- 17  17  34	240 Blue-grey 0
- 34  34  51	241 Blue-grey 1
- 51  51  68	242 Blue-grey 2
- 68  68 102	243 Blue-grey 3
- 68 102 136	244 Blue-grey 4
- 85 119 153	245 Blue-grey 5
-102 136 170	246 Blue-grey 6
-119 153 204	247 Blue-grey 7
-136 170 204	248 Blue-grey 8
-153 170 221	249 Blue-grey 9
-170 187 221	250 Blue-grey 10
-187 204 221	251 Blue-grey 11
-187 204 238	252 Blue-grey 12
-204 221 238	253 Blue-grey 13
-221 238 238	254 Blue-grey 14
-238 238 255	255 Blue-grey 15
+ 17  17  34	240 Blue-gray 0
+ 34  34  51	241 Blue-gray 1
+ 51  51  68	242 Blue-gray 2
+ 68  68 102	243 Blue-gray 3
+ 68 102 136	244 Blue-gray 4
+ 85 119 153	245 Blue-gray 5
+102 136 170	246 Blue-gray 6
+119 153 204	247 Blue-gray 7
+136 170 204	248 Blue-gray 8
+153 170 221	249 Blue-gray 9
+170 187 221	250 Blue-gray 10
+187 204 221	251 Blue-gray 11
+187 204 238	252 Blue-gray 12
+204 221 238	253 Blue-gray 13
+221 238 238	254 Blue-gray 14
+238 238 255	255 Blue-gray 15

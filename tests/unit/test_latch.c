@@ -42,7 +42,7 @@ TEST(operations_after_the_latch_wait_for_the_next) {
     set_reg(v, 0x07, 0x0f);  // backdrop: entry 15, white
     vdp_line_start(v, 10);
 
-    // The bus, mid-build: a new backdrop, a new colour for the old one, VRAM.
+    // The bus, mid-build: a new backdrop, a new color for the old one, VRAM.
     set_reg(v, 0x07, 0x04);
     write_entry(v, 15, 0xf00);
     uint8_t byte = 0x5a;
@@ -66,7 +66,7 @@ TEST(operations_after_the_latch_wait_for_the_next) {
     CHECK_EQ(0x5a, v->render_vram[0x1234]);
     CHECK(render_in_step(v));
 
-    // And the old backdrop's new colour is in the cache, ready for when it is named.
+    // And the old backdrop's new color is in the cache, ready for when it is named.
     set_reg(v, 0x07, 0x0f);
     vdp_line_start(v, 12);
     vdp_build_line(v, line);

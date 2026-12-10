@@ -5,7 +5,7 @@
 <style>
 /* ---- tokens: light = paper datasheet ---------------------------------- */
 :root {
-  --ground:      #EDEFF4;   /* blue-grey paper, from palette row F */
+  --ground:      #EDEFF4;   /* blue-gray paper, from palette row F */
   --panel:       #FAFBFD;
   --panel-2:     #E2E6F0;
   --panel-3:     #D8DDEA;
@@ -600,7 +600,7 @@ footer {
               <text x="535" y="178" font-size="11" fill="var(--ink-3)">320 &times; 240 &mdash; no border</text>
             </svg>
           </div>
-          <figcaption>Active picture (outlined) inside the 320 &times; 240 virtual frame (grey), drawn to scale. <b>Full mode is the only one with no border at all</b> &mdash; and the only one whose tables outgrow a single 1 KB block.</figcaption>
+          <figcaption>Active picture (outlined) inside the 320 &times; 240 virtual frame (gray), drawn to scale. <b>Full mode is the only one with no border at all</b> &mdash; and the only one whose tables outgrow a single 1 KB block.</figcaption>
         </figure>
         <p>Active areas within the 320 × 240 frame:</p>
         <div class="tw">
@@ -669,7 +669,7 @@ footer {
               <text x="118" y="190" font-size="10.5" fill="var(--ink-3)" text-anchor="end" letter-spacing="1">SCREEN LINE</text>
             </svg>
           </div>
-          <figcaption>Screen lines along the bottom are the raster, and the same in every mode; the numbers above each bar are its display lines. <b>A frame begins at screen line 0</b>, and vertical blank fires where the picture ends &mdash; screen line 216 or 240. Grey is border, dashed is VGA blanking; the odd VGA line follows screen line 261.</figcaption>
+          <figcaption>Screen lines along the bottom are the raster, and the same in every mode; the numbers above each bar are its display lines. <b>A frame begins at screen line 0</b>, and vertical blank fires where the picture ends &mdash; screen line 216 or 240. Gray is border, dashed is VGA blanking; the odd VGA line follows screen line 261.</figcaption>
         </figure>
         <div class="tw">
           <table>
@@ -864,7 +864,7 @@ footer {
         <p><code>STAT0</code> keeps the TMS9918's shape exactly, including the five-bit sprite field, so that code testing <code>bit VC_STATUS</code> / <code>bmi</code> for vblank still works.</p>
         <p><strong>b7 is a flag, not an interrupt.</strong> It is the TMS9918's F bit: it sets when the active picture ends, whether or not <code>IRQEN</code> b0 is on, because <code>IRQEN</code> governs the <code>/INT</code> pin and nothing else. Polling <code>STAT0</code> for vertical blank with interrupts disabled is a common idiom and it has to work. The other interrupt sources do not appear in b7 at all — read <code>STAT1</code> for those.</p>
         <p><strong>The flags are sticky.</strong> Nothing clears <code>F</code>, <code>OVF</code>, <code>COL</code>, the index field, <code>STAT7</code> or the collision map but a read of <code>STAT0</code> or a reset (§15), however many frames go by — as on the TMS9918, so a program that looks once a second still sees the collision that happened in between.</p>
-        <p><strong>Acknowledgement.</strong> The two reads clear different things, and that is what makes port B safe for an interrupt handler:</p>
+        <p><strong>Acknowledgment.</strong> The two reads clear different things, and that is what makes port B safe for an interrupt handler:</p>
         <ul><li><strong>Reading <code>STAT0</code></strong> clears <code>F</code>, <code>OVF</code>, <code>COL</code> and the index field, <code>STAT7</code> and the collision map — and the <code>STAT1</code> latches for vertical blank, overflow and collision, the interrupts those flags stand for. A TMS9918 handler that reads status to acknowledge its interrupt still does.</li><li><strong>Reading <code>STAT1</code></strong> clears every <code>STAT1</code> latch, and nothing else.</li></ul>
         <p>A read clears only what it returned. A status byte is staged before the read that returns it (below), so a flag or latch that sets in between is not in the byte; the read leaves it set, and the next read shows it.</p>
         <p>So a handler on port B reads <code>STAT1</code>, and foreground code polling <code>STAT0</code> on port A still finds <code>F</code> set. Read <code>STAT7</code> and the collision map before <code>STAT0</code>, which clears them.</p>
@@ -1231,7 +1231,7 @@ footer {
               <tr><td class="c">1</td><td>Grayscale ramp, <code>$000</code> to <code>$FFF</code></td></tr>
               <tr><td class="c">2–13</td><td>Twelve hues at roughly 30° intervals — red, orange, yellow, chartreuse, green, spring green, cyan, azure, blue, violet, magenta, rose</td></tr>
               <tr><td class="c">14</td><td>Brown / sepia</td></tr>
-              <tr><td class="c">15</td><td>Blue-grey</td></tr>
+              <tr><td class="c">15</td><td>Blue-gray</td></tr>
             </tbody>
           </table>
         </div>
@@ -1369,7 +1369,7 @@ footer {
         <span class="sec-num">Section 15</span>
         <h2>Reset State</h2>
         <p>After <code>RST</code>:</p>
-        <ul><li>All registers take the reset values in §5. <code>VMODE</code> = <code>$0</code>, so the legacy submode is in effect and <code>M1</code>/<code>M2</code>/<code>M3</code> select the mode — which, with <code>MODE0</code> = <code>MODE1</code> = <code>$00</code>, is Graphics I. Display <strong>off</strong>, interrupts disabled, layer 1 disabled, sprites enabled with <code>SPRCOUNT = 32</code>, <code>SPRLIMIT = 16</code> and the <code>$D0</code> terminator active. <code>L0CTRL</code> holds <code>$3C</code>, but the legacy submode overrides its depth, attribute source and opacity: layer 0 is Graphics I, colored per pattern group from a 32-byte table at <code>L0ATTR × $40</code> = <code>$0000</code>.</li><li>VRAM contents are <strong>undefined</strong> except <code>$FC00</code>–<code>$FDFF</code>, which holds the default palette, and <code>$0800</code>–<code>$0FFF</code>, which holds the built-in font (<a href="#font">§7</a>), written after the palette. Software must not rely on the rest being zero.</li><li>The palette cache is loaded from the default palette.</li><li>Any pending <code>FONT</code> load is cancelled (§7).</li><li>Both port pairs: pointer 0, direction read, prefetch byte 0, flip-flop cleared, <code>STATSEL</code> 0.</li><li>The raster does not stop. The screen line being scanned carries on, the frame's vertical blank is not raised a second time, and the display line is numbered for the reset mode — a 192-line one — from the next line start (§3). Where the raster stands at power-on is undefined.</li><li><code>/INT</code> released; every <code>STAT0</code> flag, <code>STAT7</code>, the collision map and every <code>STAT1</code> latch clear.</li></ul>
+        <ul><li>All registers take the reset values in §5. <code>VMODE</code> = <code>$0</code>, so the legacy submode is in effect and <code>M1</code>/<code>M2</code>/<code>M3</code> select the mode — which, with <code>MODE0</code> = <code>MODE1</code> = <code>$00</code>, is Graphics I. Display <strong>off</strong>, interrupts disabled, layer 1 disabled, sprites enabled with <code>SPRCOUNT = 32</code>, <code>SPRLIMIT = 16</code> and the <code>$D0</code> terminator active. <code>L0CTRL</code> holds <code>$3C</code>, but the legacy submode overrides its depth, attribute source and opacity: layer 0 is Graphics I, colored per pattern group from a 32-byte table at <code>L0ATTR × $40</code> = <code>$0000</code>.</li><li>VRAM contents are <strong>undefined</strong> except <code>$FC00</code>–<code>$FDFF</code>, which holds the default palette, and <code>$0800</code>–<code>$0FFF</code>, which holds the built-in font (<a href="#font">§7</a>), written after the palette. Software must not rely on the rest being zero.</li><li>The palette cache is loaded from the default palette.</li><li>Any pending <code>FONT</code> load is canceled (§7).</li><li>Both port pairs: pointer 0, direction read, prefetch byte 0, flip-flop cleared, <code>STATSEL</code> 0.</li><li>The raster does not stop. The screen line being scanned carries on, the frame's vertical blank is not raised a second time, and the display line is numbered for the reset mode — a 192-line one — from the next line start (§3). Where the raster stands at power-on is undefined.</li><li><code>/INT</code> released; every <code>STAT0</code> flag, <code>STAT7</code>, the collision map and every <code>STAT1</code> latch clear.</li></ul>
         <p>The existing Kernal's <code>InitVideo</code> — eight register writes of <code>$00 $D0 $00 $00 $01 $00 $00 $1F</code> followed by a 2 KB character set upload — takes this to a working 40 × 24 black-on-white text screen with no changes. The upload still works, and writes the same bytes reset already put at <code>$0800</code>; on this card it is redundant.</p>
       </section>
 
@@ -1502,7 +1502,7 @@ DetectFont:
         <p>The 4bpp table is the one worth building. Measured against the best arithmetic unpacking, it saves 16% of an opaque 4bpp layer's cycles and 4% of a merged one's.</p>
         <h3>Measured per-scanline budget</h3>
         <p>A display line is two VGA lines, 63.56 µs, and the renderer has one display line to build the next: <strong>22,371 cycles</strong> at 352 MHz. These figures are measured on an RP2350 (a Raspberry Pi Pico 2, the PRO's silicon), with a renderer built to this design. The worst case measured is:</p>
-        <ul><li>both layers scrolled, with per-cell attributes, flips and priority</li><li>64 sprite slots covering the line</li><li>every sprite pixel solid, and every sprite colliding with its neighbour</li></ul>
+        <ul><li>both layers scrolled, with per-cell attributes, flips and priority</li><li>64 sprite slots covering the line</li><li>every sprite pixel solid, and every sprite colliding with its neighbor</li></ul>
         <figure>
           <div class="figframe">
             <svg viewBox="0 0 700 232" role="img" aria-label="Measured cycles per display line in Full mode at 4bpp, against the 22,371-cycle budget at 352 MHz. On one core the worst-case line with 32 16 by 16 sprites takes 24,780 cycles and does not fit. Split across both cores, 32 magnified sprites with detailed collision take 21,850 cycles, 2 percent spare, and at SPRLIMIT 16 they take 16,862, 25 percent spare.">
@@ -1633,7 +1633,7 @@ DetectFont:
         <h3>The emulator as reference</h3>
         <p><code>AC6502-EMULATOR</code>'s <code>src/core/IO/Video.ts</code> implements every section of this document, cites them by number, and is held to it by unit tests and by golden frames of real programs. Where firmware and emulator disagree, one of them is wrong, and it is settled in this document first. Two cartridges written for this card, in the emulator's <code>samples/</code>, make test programs: <code>vdp-modes</code> cycles the four geometries at 1, 2, 4 and 8bpp, and <code>vdp-layers</code> scrolls two 4bpp layers in Full mode past sprites at §12's levels 1 to 6. The emulator completes a <code>FONT</code> load at the same line start the firmware does (§7), so the two agree on when a load has landed.</p>
         <p>It approximates the hardware in a few places, none of which a program should be able to rely on:</p>
-        <ul><li><strong>Frame timing.</strong> 262 equal display lines at exactly 60 Hz, with no odd VGA line: its vertical blanking windows are 70 and 22 lines, about 0.6% and 2% short of §14's times. The golden frame numbers of the two cartridges assume this, and will not line up on hardware.</li><li><strong><code>STAT3</code> b1</strong> is modelled as the last fifth of each of a display line's two VGA lines, measured from the start of the display line.</li><li><strong><code>STAT5</code></strong> reports the revision of this document, <code>$05</code>, having no firmware of its own.</li><li><strong>A cold start</strong> — a power cycle — zeroes VRAM before the palette is installed, and starts the raster at display line 0 of the reset mode, screen line 24. §15 leaves both undefined.</li><li>It presents a frame to its host when the frame's last row has been built.</li><li>It builds every line in time, so it never shows a late line (§18).</li></ul>
+        <ul><li><strong>Frame timing.</strong> 262 equal display lines at exactly 60 Hz, with no odd VGA line: its vertical blanking windows are 70 and 22 lines, about 0.6% and 2% short of §14's times. The golden frame numbers of the two cartridges assume this, and will not line up on hardware.</li><li><strong><code>STAT3</code> b1</strong> is modeled as the last fifth of each of a display line's two VGA lines, measured from the start of the display line.</li><li><strong><code>STAT5</code></strong> reports the revision of this document, <code>$05</code>, having no firmware of its own.</li><li><strong>A cold start</strong> — a power cycle — zeroes VRAM before the palette is installed, and starts the raster at display line 0 of the reset mode, screen line 24. §15 leaves both undefined.</li><li>It presents a frame to its host when the frame's last row has been built.</li><li>It builds every line in time, so it never shows a late line (§18).</li></ul>
       </section>
 
       <!-- ============ s19 ============ -->
@@ -1752,7 +1752,7 @@ var PAL = [
   ["112","223","334","446","468","579","68A","79C","8AC","9AD","ABD","BCD","BCE","CDE","DEE","EEF"]
 ];
 var ROWNAMES = ["TMS9918 set","Grayscale","Red","Orange","Yellow","Chartreuse","Green","Spring green",
-  "Cyan","Azure","Blue","Violet","Magenta","Rose","Brown / sepia","Blue-grey"];
+  "Cyan","Azure","Blue","Violet","Magenta","Rose","Brown / sepia","Blue-gray"];
 var HEX = "0123456789ABCDEF";
 
 (function () {

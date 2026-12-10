@@ -107,7 +107,7 @@ uint8_t VDP_BUS(vdp_status_read)(vdp_t *v, unsigned select) {
     return value;
 }
 
-// §6's acknowledgement of a read that returned `served`, for a card that holds
+// §6's acknowledgment of a read that returned `served`, for a card that holds
 // more than it showed (vdp_read_served). STAT0 clears the flags it showed, and
 // with each what details it and the STAT1 latch it stands for; STAT1 clears the
 // latches it showed, and those IRQEN no longer enables, which no read shows.

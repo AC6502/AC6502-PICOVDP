@@ -5,7 +5,7 @@
  *
  * `jest.picovdp.cjs` in the emulator maps `src/core/IO/Video` here and runs
  * `Video.test.ts` unchanged, so this class has that module's public surface and
- * nothing more. The card's behaviour is the C core's, through the Node-API
+ * nothing more. The card's behavior is the C core's, through the Node-API
  * addon; what is JavaScript here is what the core leaves to its platform:
  *
  * - **The raster.** `Video.ts` advances a line every `f / 60 / 262` cycles by an
@@ -15,7 +15,7 @@
  *   to the core before every read.
  * - **The frame.** Row S of the 320 × 240 frame is built as screen line S − 1
  *   begins (§3), into a back buffer that is presented when row 239 is built, as
- *   `Video.ts` does. The picture comes from `vdp_build_line` and its colour from
+ *   `Video.ts` does. The picture comes from `vdp_build_line` and its color from
  *   `vdp_expand_line` — the firmware's own 12-bit path, one pixel in two.
  * - **Snapshots.** `Video.ts`'s format, filled from `vdp_debug_save` and read
  *   back through `vdp_debug_restore`.
@@ -74,7 +74,7 @@ const CHANNEL_EXPAND = 0xff / 0x0f
  */
 const STAT5_SPEC_REVISION = 0x05
 
-/** §5: `PALBASE`, and the register numbers `getMode`'s neighbours read. */
+/** §5: `PALBASE`, and the register numbers `getMode`'s neighbors read. */
 const REG_COLOR = 0x07
 const REG_PALBASE = 0x0c
 const REG_L0NAME = 0x10

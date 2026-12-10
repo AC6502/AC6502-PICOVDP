@@ -51,7 +51,7 @@ async function writeBytes(nano, pair, at, bytes) {
 }
 
 /**
- * From an RST pulse: a geometry with its picture on, layer 0 at 1bpp coloured by
+ * From an RST pulse: a geometry with its picture on, layer 0 at 1bpp colored by
  * COLOR (§8's source "none") over a name table of pattern 0, which is stripes,
  * sprites off; VINC +1, VBANK 0; STATSEL_B on STAT1, so a status read on port B
  * acknowledges every interrupt; interrupts off. Border and picture both show

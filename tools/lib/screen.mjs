@@ -17,7 +17,7 @@
 //      over the pixels being scored. A wrong bit order is not a scale: red and
 //      blue swapped, or a reversed nibble, leaves a residual that no affine fit
 //      removes, which is what `MAPPINGS` measures.
-//   3. **Settled pixels.** A colour change takes the path about eight capture
+//   3. **Settled pixels.** A color change takes the path about eight capture
 //      pixels to settle (docs/results/phase-10.md). Pixels that far from any
 //      change in the golden are compared one for one; everything nearer is
 //      counted and left out. A picture with detail at every pixel — the
@@ -94,10 +94,10 @@ export function align(expected, capture, range = 8) {
 }
 
 /**
- * How far from a colour change the path has settled, in capture pixels. Eight
+ * How far from a color change the path has settled, in capture pixels. Eight
  * across is the analog bandwidth — about 300 ns. Down, a change of brightness
  * alone costs nothing (one-pixel black and white stripes come back two exact
- * rows at a time), but a change of colour takes several rows, because the
+ * rows at a time), but a change of color takes several rows, because the
  * capture card carries chroma at half resolution both ways; measured on this
  * bench, a picture is within 8 levels 99.8% of the way at three rows and
  * 99.9% at six, so the gate takes eight both ways.
@@ -106,17 +106,17 @@ export const SETTLES = { x: 8, y: 8 }
 
 /**
  * A swatch eight card pixels tall — the palette card's, which is what fits 256
- * of them on one screen — has nothing left at `SETTLES`. Its mean colour is
+ * of them on one screen — has nothing left at `SETTLES`. Its mean color is
  * the same measured two rows in as five (12.14 against 12.31 levels over the
- * 256 entries), so `entryColours` is given this reach instead, and it is a
+ * 256 entries), so `entryColors` is given this reach instead, and it is a
  * measurement rather than a gate.
  */
 export const ENTRY_REACH = { x: 8, y: 2 }
 
 /**
- * Pixels at least `reach` from any colour change in the golden, and inside the
+ * Pixels at least `reach` from any color change in the golden, and inside the
  * frame once the offset is applied. Eroding a change mask, which is separable,
- * rather than searching a neighbourhood per pixel.
+ * rather than searching a neighborhood per pixel.
  */
 export function settled(expected, offset, reach = SETTLES) {
   const changed = new Uint8Array(WIDTH * HEIGHT)
@@ -200,7 +200,7 @@ export function calibrate(expected, capture, offset, mask) {
       }
     }
     const spread = n * sxx - sx * sx
-    // A picture of one colour cannot say what the gain is; take it as 1.
+    // A picture of one color cannot say what the gain is; take it as 1.
     const g = Math.abs(spread) < 1e-6 ? 1 : (n * sxy - sx * sy) / spread
     gain.push(g)
     black.push((sy - g * sx) / n)
@@ -256,11 +256,11 @@ export function luma(rgb) {
  *
  * So the capture is also read back at the card's own resolution: a card pixel
  * is the mean of its 2 x 2 capture pixels, and it is wrong if it is more than
- * `levels`, in its worst channel, from the golden's colour there, through the
- * calibration, and from every even blend of that colour with a neighbour's.
+ * `levels`, in its worst channel, from the golden's color there, through the
+ * calibration, and from every even blend of that color with a neighbor's.
  * Once a block is aligned the path is within half a card pixel of it, so a
  * pixel at an edge reads as some mix of the two sides; a stroke where the
- * golden has none, or none where it has one, is a whole colour away from
+ * golden has none, or none where it has one, is a whole color away from
  * anything that mix can make. Each 8 x 8 block is read at the alignment's
  * offset and every other within `reach` capture pixels of it, and keeps its
  * fewest wrong: the dongle's scale is not exactly 2, so a line of text drifts
@@ -269,10 +269,10 @@ export function luma(rgb) {
  * the total over the frame.
  *
  * Call it with both pictures as brightness (`luma`): the path carries
- * brightness at full resolution and colour at half, smearing a saturated
+ * brightness at full resolution and color at half, smearing a saturated
  * edge across four card pixels, so brightness is what can be read back a card
- * pixel at a time — every checker of graphics-1.asm's colour pairs included.
- * Colour is judged by the settled rate above.
+ * pixel at a time — every checker of graphics-1.asm's color pairs included.
+ * Color is judged by the settled rate above.
  */
 export function wrongBlocks(expected, capture, offset, fit, {
   least = BLOCK_TOLERANCE.least, reach = BLOCK_TOLERANCE.reach, levels = BLOCK_TOLERANCE.levels,
@@ -342,16 +342,16 @@ export function wrongBlocks(expected, capture, offset, fit, {
  *   firmware put in the wrong place would be out by tens.
  * - **Settled pixels.** Every oracle checkpoint: 99.9% or better within 8
  *   levels, the worst pixel 15. The gate is 99% within 8. A settled pixel is
- *   one at least `SETTLES` from any colour change in the golden.
+ *   one at least `SETTLES` from any color change in the golden.
  * - **The whole picture, edges and all.** 4 to 27 levels, worst on the frames
  *   whose detail is two pixels wide everywhere. The gate is 32. A picture whose
- *   colour changes every card pixel — graphics-1.asm's checkerboards of colour
- *   pairs — measures 47 however right it is, because the path carries colour
+ *   color changes every card pixel — graphics-1.asm's checkerboards of color
+ *   pairs — measures 47 however right it is, because the path carries color
  *   at half resolution; Phase 14 records that figure and judges such a picture
  *   by `wrongBlocks` instead.
  * - **The mapping.** The golden's own 0x0BGR beat all five wrong mappings on
  *   all twenty pictures. Only that ordering is required here — by how much is
- *   a property of the picture, and a picture with three colours in it cannot
+ *   a property of the picture, and a picture with three colors in it cannot
  *   say. The DAC card settles it outright (`dacResponse`).
  */
 export const TOLERANCE = {
@@ -362,7 +362,7 @@ export const TOLERANCE = {
 }
 
 /**
- * A bench card's, which is the same but for the colour of a settled pixel.
+ * A bench card's, which is the same but for the color of a settled pixel.
  * The DAC card is made of saturated primaries at all sixteen levels, which is
  * where the path's own S-curve is worst — red $C reads 226 where $F reads 243
  * — and no single gain and black level fits that to half a step. The card is
@@ -426,10 +426,10 @@ export function compareCapture(golden, capture, { reach = SETTLES, tolerance = T
 
 /**
  * What each palette entry actually reached the monitor as: the mean captured
- * colour over that entry's settled pixels, for every entry with enough of
+ * color over that entry's settled pixels, for every entry with enough of
  * them. On a card of flat swatches this is the path's response, measured.
  */
-export function entryColours(golden, capture, offset, mask, least = 100) {
+export function entryColors(golden, capture, offset, mask, least = 100) {
   const sums = new Map()
   for (let y = 0; y < 240; y++) {
     for (let x = 0; x < 320; x++) {
@@ -458,7 +458,7 @@ export function entryColours(golden, capture, offset, mask, least = 100) {
 
 /**
  * The DAC card's answer (tools/lib/cards.mjs): its entries $00-$0F are red
- * 0-15 with nothing else on, $10-$1F green, $20-$2F blue, $30-$3F grey. So
+ * 0-15 with nothing else on, $10-$1F green, $20-$2F blue, $30-$3F gray. So
  * each channel's sixteen levels are measured on their own, and the two
  * channels that should be dark say how much of one pin reaches another.
  *
@@ -466,7 +466,7 @@ export function entryColours(golden, capture, offset, mask, least = 100) {
  * the wrong output, and a reversed nibble makes a ramp that falls.
  */
 export function dacResponse(entries) {
-  const channels = ['red', 'green', 'blue', 'grey']
+  const channels = ['red', 'green', 'blue', 'gray']
   const ramps = channels.map((name, channel) => {
     const levels = []
     for (let level = 0; level < 16; level++) {

@@ -164,7 +164,7 @@ static uint32_t ticksNow() {
 
 static void captureBegin() {
   TCCR1A = 0;
-  TCCR1B = _BV(ICNC1) | _BV(CS10);   // noise canceller, /1, falling edge
+  TCCR1B = _BV(ICNC1) | _BV(CS10);   // noise canceler, /1, falling edge
   TIMSK1 = _BV(ICIE1) | _BV(TOIE1);
 }
 

@@ -2,9 +2,9 @@ Third-Party Code
 ================
 
 This repository is MIT-licensed (see `LICENSE`). It includes or links the
-following third-party code, each under its own licence.
+following third-party code, each under its own license.
 
-| Component | Where | Version | Licence |
+| Component | Where | Version | License |
 |---|---|---|---|
 | [Raspberry Pi Pico SDK](https://github.com/raspberrypi/pico-sdk) | `external/pico-sdk` (submodule) | 2.1.1 | BSD-3-Clause |
 | [TinyUSB](https://github.com/hathach/tinyusb) | `external/pico-sdk/lib/tinyusb` (SDK submodule) | 0.18.0 | MIT |
@@ -14,7 +14,7 @@ following third-party code, each under its own licence.
 Files taken from pico9918's firmware keep their original MIT headers and are
 listed here as they arrive (DESIGN.md, Appendix A):
 
-| pico9918 | Here | Licence |
+| pico9918 | Here | License |
 |---|---|---|
 | `src/vga/vga.c`, `vga.h` (with `vga-modes.c`'s 640 × 480 timing) | `firmware/vga/vga.c`, `vga.h` — modified in Phase 8: VGA 640 × 480 only; a PIO interrupt at every screen line's start; the RGB buffer chosen per row at its line start; explicit priorities. The changes are listed at the top of `vga.c` | MIT |
 | `src/vga/vga.pio` | `firmware/vga/vga.pio` — unchanged, Phase 8 | MIT |

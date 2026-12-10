@@ -4,7 +4,7 @@
 // docs/DEBUGLINK.md). The Nano and capture commands arrive in Phase 9.
 //
 //   vdpctl flash [file.uf2]              picotool load -x -f, then wait for INFO
-//   vdpctl info                          build, clock, reset reason, the last fault record, symbolised
+//   vdpctl info                          build, clock, reset reason, the last fault record, symbolized
 //   vdpctl stats [--reset] [--json]      renderer statistics
 //   vdpctl snapshot [--frame N] [--out DIR]   the next frame as it went to VGA, and the state
 //   vdpctl vram [--out FILE]             the bus copy of VRAM
@@ -112,7 +112,7 @@ import { grab as grabFrame, inkBounds, toBits, DEFAULT_DEVICE } from './lib/capt
 import { bitmapToRgba, encodePng } from './lib/png.mjs'
 
 // PICOVDP_PRESET picks which build `flash` sends with no path, and whose ELF a
-// fault record is symbolised against: the Pico 2's through Phase 9, the PRO's
+// fault record is symbolized against: the Pico 2's through Phase 9, the PRO's
 // from Phase 10.
 const DEFAULT_UF2 = join(REPO, 'build', process.env.PICOVDP_PRESET ?? 'pico2', 'firmware', 'picovdp.uf2')
 const FAULTS = { core0: 0, core1: 1, hang: 2, panic: 3 }
@@ -199,7 +199,7 @@ function hex(v, width = 8) {
   return `0x${(v >>> 0).toString(16).padStart(width, '0')}`
 }
 
-function symbolise(addresses) {
+function symbolize(addresses) {
   const elf = join(REPO, 'build', process.env.PICOVDP_PRESET ?? 'pico2', 'firmware', 'picovdp.elf')
   if (!existsSync(elf)) return new Map()
   const result = spawnSync('arm-none-eabi-addr2line', ['-f', '-C', '-p', '-e', elf, ...addresses.map((a) => hex(a))], {
@@ -221,7 +221,7 @@ export function printInfo(info) {
   console.log(`  fault record: ${f.kind}${f.core <= 1 ? ` on core ${f.core}` : ''}, at ${(f.uptimeUs / 1e6).toFixed(3)} s, build ${f.build}`)
   if (f.message) console.log(`    ${f.message}`)
   if (f.kind === 'hardfault') {
-    const names = symbolise([f.pc, f.lr])
+    const names = symbolize([f.pc, f.lr])
     console.log(`    pc ${hex(f.pc)}  ${names.get(f.pc)}`)
     console.log(`    lr ${hex(f.lr)}  ${names.get(f.lr)}`)
     console.log(`    xpsr ${hex(f.xpsr)} sp ${hex(f.sp)} exc_return ${hex(f.excReturn)}`)

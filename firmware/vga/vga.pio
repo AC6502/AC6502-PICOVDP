@@ -41,7 +41,7 @@
     out pins, WORD_SYNC_BITS  ; output sync pins
     out exec, WORD_EXEC_BITS  ; execute given instruction
 loop:
-    jmp x-- loop              ; fulfil the delay
+    jmp x-- loop              ; fulfill the delay
 .wrap
 
 

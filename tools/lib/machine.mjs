@@ -44,21 +44,21 @@ export function oracle(fixture, checkpoint) {
 /**
  * A capture against a golden: lib/screen.mjs's tolerance, and then its
  * blocks in brightness, which is what finds one wrong glyph or one wrong cell
- * (wrongBlocks). `fineColour` is for a picture whose colour changes every card
+ * (wrongBlocks). `fineColor` is for a picture whose color changes every card
  * pixel, which the path cannot carry (lib/screen.mjs, TOLERANCE): its
  * whole-picture error is recorded, not gated, and the blocks judge it.
  */
-function judge(name, golden, frame, pictures, { fineColour = false } = {}) {
+function judge(name, golden, frame, pictures, { fineColor = false } = {}) {
   const seen = compareCapture(golden, frame, { tolerance: TOLERANCE })
   if (pictures) writePictures(pictures, name, frame, seen)
-  // Swapping red and blue changes nothing in a picture of greys, so the
+  // Swapping red and blue changes nothing in a picture of grays, so the
   // mapping test cannot decide there: the DAC's order was settled in Phase 10
-  // and is judged here on pictures with colour.
+  // and is judged here on pictures with color.
   const e = seen.expected
-  let grey = true
-  for (let i = 0; i < e.length && grey; i += 3) grey = e[i] === e[i + 1] && e[i + 1] === e[i + 2]
+  let gray = true
+  for (let i = 0; i < e.length && gray; i += 3) gray = e[i] === e[i + 1] && e[i + 1] === e[i + 2]
   const problems = seen.problems.filter((p) =>
-    !(grey && p.includes('explains the capture')) && !(fineColour && p.includes('out on average')))
+    !(gray && p.includes('explains the capture')) && !(fineColor && p.includes('out on average')))
   const brightness = luma(e)
   const captured = { ...frame, rgb: luma(frame.rgb) }
   const blocks = wrongBlocks(brightness, captured, seen.offset, calibrate(brightness, captured, seen.offset, null))
@@ -72,7 +72,7 @@ function judge(name, golden, frame, pictures, { fineColour = false } = {}) {
     settledCount: seen.settled?.count ?? 0,
     worst: seen.settled?.worst ?? null,
     bestWrong: seen.bestWrong,
-    mappingDecidable: !grey,
+    mappingDecidable: !gray,
     wrongCardPixels: blocks.total,
     worstBlocks: blocks.blocks.slice(0, 5),
     problems,
@@ -303,7 +303,7 @@ export async function checkGraphics1(ace, { rom = 'bios-2.0', device = DEFAULT_D
   ]).get('drawn')
   await ace.run(bytes)
   await sleep(2500)
-  const drawn = judge(`graphics-1-${rom}`, reference, await grabMean({ device }), pictures, { fineColour: true })
+  const drawn = judge(`graphics-1-${rom}`, reference, await grabMean({ device }), pictures, { fineColor: true })
   await ace.type(' ')
   await sleep(1500)
   const back = await alive(ace)

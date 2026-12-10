@@ -1,4 +1,4 @@
-// The render side: building a line from the latched card, and colouring it.
+// The render side: building a line from the latched card, and coloring it.
 //
 // Reads only render_reg, render_vram, render_screen_line, the palette cache and
 // the sprites the latch evaluated (DESIGN.md section 3).
@@ -111,7 +111,7 @@ void vdp_build_line(vdp_t *v, uint8_t *indices) {
     vdp_copy_half(v, &v->half, indices);
 }
 
-// §3: frame columns [x0, x1) to their colours, twice across. Each cache entry
+// §3: frame columns [x0, x1) to their colors, twice across. Each cache entry
 // holds the pair, stored as one word.
 static void VDP_HOT(expand)(const vdp_t *v, const uint8_t *indices, uint16_t *rgb, unsigned x0, unsigned x1) {
     const uint32_t *palette = v->palette;

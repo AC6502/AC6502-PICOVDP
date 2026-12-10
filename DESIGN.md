@@ -18,7 +18,7 @@ Where the text below says "this plan" or names a phase, it is speaking from that
 
 1. **SPEC.md is the specification. `AC6502-EMULATOR`'s `Video.ts` is the reference
    implementation.** Where firmware and emulator disagree, one of them is wrong,
-   and it is decided in the spec first (SPEC §18). Do not encode a behaviour that
+   and it is decided in the spec first (SPEC §18). Do not encode a behavior that
    is not written down.
 2. **The spec has three copies, kept in step.** `SPEC.md` here, `docs/VDP-SPEC.md`
    in `AC6502-EMULATOR`, and the HTML rendering, `docs/SPEC.html` here, which is
@@ -43,7 +43,7 @@ Where the text below says "this plan" or names a phase, it is speaking from that
    checked, not assumed.
 7. **Measured beats estimated.** SPEC §18's figures are estimates until a phase
    measures them. Measurements go into SPEC.md (rule 2 applies).
-8. **Debug features don't change behaviour.** Snapshot, injection and statistics
+8. **Debug features don't change behavior.** Snapshot, injection and statistics
    compile out of release builds, and a release build must reproduce the debug
    build's results.
 9. **Spec section numbers in code comments.** `// §8` beats a paraphrase that
@@ -69,7 +69,7 @@ Where the text below says "this plan" or names a phase, it is speaking from that
   SPEC.md  DESIGN.md  README.md  LICENSE  THIRD_PARTY.md
   picovdp-default.gpl  .pal  -reference.png      (existing palette files)
   CMakeLists.txt  CMakePresets.json               host, host-asan, pico2, pro-debug, pro-release
-  core/            portable C11 — all of SPEC.md's behaviour
+  core/            portable C11 — all of SPEC.md's behavior
   firmware/        RP2350 only — main, bus PIO, VGA driver, debug link, fault handling
     vga/           from pico9918 (MIT), VGA-only
     boards/        pico9918pro.h (from pico9918), pico2 configuration
@@ -85,7 +85,7 @@ Where the text below says "this plan" or names a phase, it is speaking from that
     oracle/        pinned goldens + traces + manifest (tools/sync-oracle.mjs only)
     bench/         port-level conformance scripts for the Nano
   docs/            TRACE.md, DEBUGLINK.md, BENCH.md, results/
-  external/pico-sdk   submodule, pinned to 2.1.1 (with lib/tinyusb initialised)
+  external/pico-sdk   submodule, pinned to 2.1.1 (with lib/tinyusb initialized)
 ```
 
 pico-sdk stays at **2.1.1**, which is what pico9918's CI builds; its
@@ -178,7 +178,7 @@ Instead:
   line, and its lag is measured in Phase 13.
 - **Each row is built in two halves, one a core** (SPEC §18, Phase 8).
   `vdp_split_choose` picks a column on an 8-pixel boundary, balancing both
-  layers, the expansion and each sprite at its centre. Core 0 builds picture
+  layers, the expansion and each sprite at its center. Core 0 builds picture
   columns left of it — both layers and the sprites — into a half of its own and
   expands them into the row's buffer; core 1 does the same for the rest. Nothing
   in a column depends on another's pixels, so the halves are exact: each has its
@@ -290,8 +290,8 @@ that faces up and also powers the board. It is specified in `docs/DEBUGLINK.md`
   section that survives reset. It then reboots through the watchdog. The watchdog
   (250 ms) is fed by core 0 only while core 1's heartbeat advances. After any
   abnormal reset the firmware comes up in **safe mode**: USB up, bus and renderer
-  off, backdrop a fixed colour the capture can see. It waits for `INFO` and a new
-  image. Addresses are symbolised with `arm-none-eabi-addr2line` against the
+  off, backdrop a fixed color the capture can see. It waits for `INFO` and a new
+  image. Addresses are symbolized with `arm-none-eabi-addr2line` against the
   build's ELF.
 - **The one manual recovery:** an image that dies before USB enumerates. Hold BOOT
   and replug USB. The debug build brings USB up before anything but clocks to
@@ -387,7 +387,7 @@ found none. `PICOVDP_ADDON` names the adapter module,
 adapter into one process. It feeds both the same seeded stream of port operations
 and line starts, biased toward meaningful values, and compares every read, `/INT`
 after every operation, and frames at intervals. A divergence prints the seed and
-a minimised trace, which becomes a unit test.
+a minimized trace, which becomes a unit test.
 
 **Known, deliberate differences** the comparisons must allow:
 
@@ -403,7 +403,7 @@ a minimised trace, which becomes a unit test.
 
 ### What only silicon proves
 
-The host proves behaviour. It cannot prove that:
+The host proves behavior. It cannot prove that:
 
 - the renderer fits its line on an M33 at 352 MHz
 - the bus PIO sees every access at 6502 speed
@@ -537,7 +537,7 @@ Nano: USB serial latency is milliseconds.
   build flag so a block arrives whole before any of it is put on the bus.
 
 The serial rate caps throughput at 100 KB/s, less the per-block
-acknowledgements, so all 64 KB of VRAM takes one to two seconds. Bursts from the
+acknowledgments, so all 64 KB of VRAM takes one to two seconds. Bursts from the
 Nano's buffer run faster than any 6502.
 
 ### Video capture
@@ -574,7 +574,7 @@ Node ESM scripts with no build step, as in the emulator's `scripts/`.
 8. Decisions This Firmware Records
 ----------------------------------
 
-Behaviour SPEC.md does not state, or did not when the plan was written.
+Behavior SPEC.md does not state, or did not when the plan was written.
 
 - Power-on VRAM is zeroed (§15 leaves it undefined; the emulator's cold start does
   the same). RST does not zero it.

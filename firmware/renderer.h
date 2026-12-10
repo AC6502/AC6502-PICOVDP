@@ -34,7 +34,7 @@ void renderer_init(void);
 // Core 0: launch core 1, wait until its latch is in place, start the raster.
 void renderer_start(void);
 
-// Core 0, safe mode: the raster only, every row one colour (fault.c).
+// Core 0, safe mode: the raster only, every row one color (fault.c).
 void renderer_start_safe(uint16_t bgr);
 
 // The watchdog's view of core 1: a count of lines its renderer has taken.

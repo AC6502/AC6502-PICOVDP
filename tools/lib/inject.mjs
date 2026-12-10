@@ -14,7 +14,7 @@ import { REPO } from './emulator.mjs'
 import { CMD, Link, decodeInjectStatus, decodeSnapshot, packSnapshot } from './link.mjs'
 import { checkpointsOf, events, readTrace } from './trace.mjs'
 import { grab, DEFAULT_DEVICE, WIDTH, HEIGHT } from './capture.mjs'
-import { CARD_TOLERANCE, ENTRY_REACH, TOLERANCE, compareCapture, dacResponse, describeCapture, entryColours, settled } from './screen.mjs'
+import { CARD_TOLERANCE, ENTRY_REACH, TOLERANCE, compareCapture, dacResponse, describeCapture, entryColors, settled } from './screen.mjs'
 import { encodePng } from './png.mjs'
 
 const ORACLE = join(REPO, 'tests', 'oracle')
@@ -239,7 +239,7 @@ export async function injectCheckpoints(target, names, { out, capture: wantCaptu
             // What each palette entry reached the monitor as, where its swatch
             // is big enough to have settled pixels in it.
             const measured = entries || response
-              ? entryColours(reference, frame, seen.offset, settled(seen.expected, seen.offset, ENTRY_REACH).mask)
+              ? entryColors(reference, frame, seen.offset, settled(seen.expected, seen.offset, ENTRY_REACH).mask)
               : null
             if (entries) {
               captured.entries = measured

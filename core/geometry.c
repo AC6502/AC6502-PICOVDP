@@ -5,7 +5,7 @@
 
 #include "vdp_internal.h"
 
-// x and y centre the picture in the 320 x 240 frame (§3's position column).
+// x and y center the picture in the 320 x 240 frame (§3's position column).
 static const vdp_geometry_t geometries[] = {
     [VDP_GEOMETRY_TEXT] = {VDP_GEOMETRY_TEXT, 40, 24, 6, 240, 192, 40, 24},
     [VDP_GEOMETRY_COMPACT] = {VDP_GEOMETRY_COMPACT, 32, 24, 8, 256, 192, 32, 24},

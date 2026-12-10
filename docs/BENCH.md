@@ -88,7 +88,7 @@ TI numbers the TMS9918 data bus backwards: **CD0 is the most significant bit and
 CD7 the least**. pico9918 samples GPIO 14 (CD7) as bit 0. Get this wrong and
 every byte arrives bit-reversed.
 
-The Nano's `A0`–`A5` are header pins on its analogue side, used here as digital
+The Nano's `A0`–`A5` are header pins on its analog side, used here as digital
 I/O. They have nothing to do with the CPU address lines that MODE and MODE1
 stand for.
 
@@ -237,7 +237,7 @@ raised with a build flag so a block arrives whole before any of it is put on the
 bus.
 
 The serial rate caps throughput at 100 KB/s, less the per-block
-acknowledgements, so all 64 KB of VRAM takes one to two seconds. Bursts from the
+acknowledgments, so all 64 KB of VRAM takes one to two seconds. Bursts from the
 Nano's buffer still run faster than any 6502.
 
 ### The wire format
@@ -517,13 +517,13 @@ From Phase 10, `vdpctl inject --capture` grabs the picture each checkpoint
 leaves on the monitor and scores it against that checkpoint's golden frame,
 expanded through §11's palette. `tools/lib/screen.mjs` holds the method and the
 tolerance; the short version is that the path is allowed a place, a black level
-and a gain, and is then judged on the pixels far enough from a colour change to
+and a gain, and is then judged on the pixels far enough from a color change to
 have settled. What the path was measured to do, on this bench:
 
 | | |
 |---|---|
 | Where the picture sits | −1 to 4 pixels across, 0 to 3 lines up, and it moves when the board is reset: the dongle locks sync where it likes |
-| How far a colour change reaches | about 8 capture pixels, which is 4 card pixels. A change of brightness alone costs nothing down the screen: the path carries chroma at half resolution both ways |
+| How far a color change reaches | about 8 capture pixels, which is 4 card pixels. A change of brightness alone costs nothing down the screen: the path carries chroma at half resolution both ways |
 | A settled pixel, after one gain and one black level per channel | within 8 levels of the golden, 99.85% of the time or better; worst seen 17 |
 | A whole picture, edges and all | 2 to 31 levels of mean error, worst where the detail is two pixels wide everywhere |
 | Two grabs of one picture | 0.24 levels apart |
@@ -531,7 +531,7 @@ have settled. What the path was measured to do, on this bench:
 ### The bench cards
 
 `bench/cards/` holds pictures this repository draws itself, for the things a
-capture is good at: flat colour, and a lot of it (`tools/card.mjs`,
+capture is good at: flat color, and a lot of it (`tools/card.mjs`,
 `tools/lib/cards.mjs`). Each is a trace and a golden of the oracle's shape, so
 `vdpctl card <name>` injects it like any checkpoint and then measures what each
 palette entry became, and Phase 10 (docs/results/phase-10.md) is what they
@@ -577,7 +577,7 @@ never again.
 
 10. `cmake --build --preset pro-debug`, then
     `PICOVDP_PRESET=pro-debug vdpctl flash` with the board in BOOTSEL.
-    `PICOVDP_PRESET` also picks the ELF a fault record is symbolised against.
+    `PICOVDP_PRESET` also picks the ELF a fault record is symbolized against.
 11. `vdpctl inject all --capture` — every checkpoint, digitally and on the
     monitor.
 12. `vdpctl card dac` and `vdpctl card palette`.

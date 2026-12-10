@@ -537,7 +537,7 @@ frames go by —
 as on the TMS9918, so a program that looks once a second still sees the
 collision that happened in between.
 
-**Acknowledgement.** The two reads clear different things, and that is what
+**Acknowledgment.** The two reads clear different things, and that is what
 makes port B safe for an interrupt handler:
 
 - **Reading `STAT0`** clears `F`, `OVF`, `COL` and the index field, `STAT7` and
@@ -1084,7 +1084,7 @@ loads the cache from it. It is organized as sixteen rows of sixteen — so that 
 | 1 | Grayscale ramp, `$000` to `$FFF` |
 | 2–13 | Twelve hues at roughly 30° intervals — red, orange, yellow, chartreuse, green, spring green, cyan, azure, blue, violet, magenta, rose |
 | 14 | Brown / sepia |
-| 15 | Blue-grey |
+| 15 | Blue-gray |
 
 Each hue row is a sixteen-step ramp, dark at index 0, the pure hue at index 7,
 tinted toward white at index 15 — so a 4bpp tile that selects one row gets a
@@ -1366,7 +1366,7 @@ After `RST`:
   palette, and `$0800`–`$0FFF`, which holds the built-in font (§7), written after
   the palette. Software must not rely on the rest being zero.
 - The palette cache is loaded from the default palette.
-- Any pending `FONT` load is cancelled (§7).
+- Any pending `FONT` load is canceled (§7).
 - Both port pairs: pointer 0, direction read, prefetch byte 0, flip-flop cleared,
   `STATSEL` 0.
 - The raster does not stop. The screen line being scanned carries on, the
@@ -1622,7 +1622,7 @@ design. The worst case measured is:
 
 - both layers scrolled, with per-cell attributes, flips and priority
 - 64 sprite slots covering the line
-- every sprite pixel solid, and every sprite colliding with its neighbour
+- every sprite pixel solid, and every sprite colliding with its neighbor
 
 On one core, interrupts off, Full mode:
 
@@ -1787,7 +1787,7 @@ able to rely on:
   line: its vertical blanking windows are 70 and 22 lines, about 0.6% and 2% short
   of §14's times. The golden frame numbers of the two cartridges assume this, and
   will not line up on hardware.
-- **`STAT3` b1** is modelled as the last fifth of each of a display line's two VGA
+- **`STAT3` b1** is modeled as the last fifth of each of a display line's two VGA
   lines, measured from the start of the display line.
 - **`STAT5`** reports the revision of this document, `$05`, having no firmware of
   its own.

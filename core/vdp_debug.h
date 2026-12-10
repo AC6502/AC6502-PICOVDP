@@ -33,7 +33,7 @@ vdp_port_t vdp_debug_port(const vdp_t *v, unsigned pair);
 uint16_t vdp_debug_palette(const vdp_t *v, unsigned entry);
 
 // §6: a status register as a port selecting it would read it, without what
-// reading it does — no acknowledgement of STAT0 or STAT1, no flip-flop reset.
+// reading it does — no acknowledgment of STAT0 or STAT1, no flip-flop reset.
 // STAT3 b1 is the platform's last vdp_set_hblank.
 uint8_t vdp_debug_status(const vdp_t *v, unsigned select);
 

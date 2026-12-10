@@ -344,7 +344,7 @@ the board sets watchdog scratch register 0 and reboots through the watchdog.
 | message | 64 | a panic's, or what stopped the watchdog being fed |
 | build | 32 | |
 
-`vdpctl info` symbolises PC and LR with `arm-none-eabi-addr2line` against
+`vdpctl info` symbolizes PC and LR with `arm-none-eabi-addr2line` against
 `build/pico2/firmware/picovdp.elf`.
 
 **The watchdog** is 250 ms, fed by a 50 ms timer on core 0 only while core 1's
@@ -412,5 +412,5 @@ cannot see (`tools/lib/screen.mjs`, `docs/BENCH.md` section 6). `card` runs one
 of the bench cards in `bench/cards/` and records what each palette entry became.
 
 `PICOVDP_PORT` selects the board's port; `PICOVDP_PRESET` selects the build
-`flash` sends and the ELF a fault record is symbolised against (`pico2` by
+`flash` sends and the ELF a fault record is symbolized against (`pico2` by
 default, `pro-debug` for the PRO).

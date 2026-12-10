@@ -80,7 +80,7 @@ void vdp_debug_restore(vdp_t *v, const vdp_snapshot_t *s, const uint8_t *vram) {
     memcpy(v->reg, s->registers, sizeof v->reg);
     v->geometry = vdp_geometry(v->reg, NULL);
     // IRQEN b0 is the home of the vblank enable (§14); a snapshot whose two
-    // copies disagree is settled in its favour.
+    // copies disagree is settled in its favor.
     vdp_register_write(v, VDP_REG_IRQEN, v->reg[VDP_REG_IRQEN]);
     memcpy(v->port, s->port, sizeof v->port);
     v->screen_line = s->screen_line % VDP_SCREEN_LINES;

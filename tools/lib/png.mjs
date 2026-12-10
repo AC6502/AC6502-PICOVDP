@@ -37,7 +37,7 @@ export function encodePng(width, height, rgba) {
   ihdr.writeUInt32BE(width, 0)
   ihdr.writeUInt32BE(height, 4)
   ihdr[8] = 8 // bit depth
-  ihdr[9] = 6 // colour type: RGBA
+  ihdr[9] = 6 // color type: RGBA
   const raw = Buffer.alloc((stride + 1) * height)
   for (let y = 0; y < height; y++) {
     Buffer.from(rgba.buffer, rgba.byteOffset + y * stride, stride).copy(raw, y * (stride + 1) + 1)

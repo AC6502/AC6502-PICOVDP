@@ -353,7 +353,7 @@ TEST(sprites_stand_between_the_layers) {
     CHECK(memcmp(row + 32, occluded, 8) == 0);
     set_reg(v, L1CTRL, ENABLE);
 
-    // The legacy submode: b6 ignored, the colour is b3:0 itself. Compact's
+    // The legacy submode: b6 ignored, the color is b3:0 itself. Compact's
     // origin, and legacy Y: $FF puts the first row on display line 0.
     set_reg(v, VMODE, 0x00);
     set_reg(v, 0x05, 0x60);                 // SPRATTR through its alias
@@ -468,7 +468,7 @@ TEST(stat7_follows_the_last_overflowing_line) {
     free(v);
 }
 
-// §9: a legacy sprite's b7 is the early clock, 32 pixels left, and its colour
+// §9: a legacy sprite's b7 is the early clock, 32 pixels left, and its color
 // is b3:0 in palette row 0 whatever SPRPAL holds. §10: outside it, the index
 // is ((SPRPAL x 16 + subpal) x 2^bpp + value) & $FF, and b7 is X bit 8.
 TEST(the_early_clock_and_the_palette_mapping) {
@@ -479,7 +479,7 @@ TEST(the_early_clock_and_the_palette_mapping) {
     set_reg(v, 0x06, 0x08);                 // SPRPAT: $4000
     set_reg(v, SPRPAL, 0x05);
     poke(v, 0x4000 + 8, 0x80);              // pattern 1, row 0: pixel 0
-    slot(v, 0x0000, 0, 0xff, 40, 1, 0x8c);  // early clock: X 8; colour 12
+    slot(v, 0x0000, 0, 0xff, 40, 1, 0x8c);  // early clock: X 8; color 12
     slot(v, 0x0000, 1, 0xd0, 0, 0, 0);
     row_after(v, 23, row);
     CHECK_EQ(12, row[32 + 8]);
@@ -507,9 +507,9 @@ TEST(the_early_clock_and_the_palette_mapping) {
     free(v);
 }
 
-// §9: a legacy sprite of colour 0 draws nothing, lets the sprite behind it
+// §9: a legacy sprite of color 0 draws nothing, lets the sprite behind it
 // show, and collides; and is split between the cores like any other.
-TEST(a_legacy_colour_0_sprite_collides_unseen) {
+TEST(a_legacy_color_0_sprite_collides_unseen) {
     vdp_t *v = new_card();
     uint8_t row[VDP_WIDTH];
     set_reg(v, MODE1, DISP);                // legacy Graphics I
@@ -517,7 +517,7 @@ TEST(a_legacy_colour_0_sprite_collides_unseen) {
     set_reg(v, 0x03, 0x80);                 // L0ATTR x $40: $2000, zero, so layer 0 is transparent
     set_reg(v, SPRCTRL, SPR_ON | SPR_COLLIDE | SPR_DETAILED);
     for (unsigned r = 0; r < 8; r++) poke(v, (uint16_t)(0x4000 + 8 + r), 0xff);  // pattern 1
-    slot(v, 0x0000, 0, 9, 28, 1, 0x00);     // colour 0, across the split at 32
+    slot(v, 0x0000, 0, 9, 28, 1, 0x00);     // color 0, across the split at 32
     slot(v, 0x0000, 1, 9, 30, 1, 0x05);
     slot(v, 0x0000, 2, 0xd0, 0, 0, 0);
 
@@ -652,7 +652,7 @@ int main(void) {
     RUN(quadrants_flips_and_magnification);
     RUN(stat7_follows_the_last_overflowing_line);
     RUN(the_early_clock_and_the_palette_mapping);
-    RUN(a_legacy_colour_0_sprite_collides_unseen);
+    RUN(a_legacy_color_0_sprite_collides_unseen);
     RUN(a_write_during_the_build_waits_for_the_next_line);
     RUN(the_sprite_tables_wrap_at_64kb);
     RUN(a_restored_card_evaluates_without_reporting);
