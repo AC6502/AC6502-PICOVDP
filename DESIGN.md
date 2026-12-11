@@ -23,13 +23,13 @@ Where the text below says "this plan" or names a phase, it is speaking from that
 2. **The spec has three copies, kept in step.** `SPEC.md` here, `docs/VDP-SPEC.md`
    in `AC6502-EMULATOR`, and the HTML rendering, `docs/SPEC.html` here, which is
    published from that file to the same artifact URL each time. A change to one is
-   a change to all three, made in the same sitting — the emulator's `CLAUDE.md`
-   holds that repo to the same rule. `SPEC.md` is canonical: CTest
-   `spec_in_step` (`tools/check-spec.mjs`) fails when the emulator's copy
-   differs from it or the HTML names another draft.
+   a change to all three, made in the same sitting — the emulator's
+   `docs/CONTRIBUTING.md` holds that repo to the same rule. `SPEC.md` is
+   canonical: CTest `spec_in_step` (`tools/check-spec.mjs`) fails when the
+   emulator's copy differs from it or the HTML names another draft.
 3. **Emulator changes land on `main`.** `v3-vdp` was merged for 3.0.0 and
-   receives nothing more; the emulator's own `CLAUDE.md` governs its commits,
-   including: goldens are not edited to pass.
+   receives nothing more; the emulator's own `docs/CONTRIBUTING.md` governs its
+   commits, including: goldens are not edited to pass.
 4. **Goldens belong to the emulator.** This repo holds a pinned copy under
    `tests/oracle/`, written only by `tools/sync-oracle.mjs`, never by hand. A
    golden that needs to move is re-captured in `AC6502-EMULATOR`, in a commit of its
