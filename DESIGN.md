@@ -55,8 +55,7 @@ Where the text below says "this plan" or names a phase, it is speaking from that
     files by name, never `build/` or other generated output. Emulator work from
     the same phase is committed in `AC6502-EMULATOR` on `main`, under that repo's
     rules. Oracle re-syncs keep their own commits (rule 4). A phase that is not
-    green gets no phase commit: report what failed instead. Never push; pushing
-    stays the owner's call.
+    green gets no phase commit: report what failed instead.
 
 ---
 
