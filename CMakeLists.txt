@@ -68,7 +68,7 @@ if(PICOVDP_PLATFORM STREQUAL "host")
         if(DEFINED ENV{PICOVDP_EMULATOR})
             set(PICOVDP_EMULATOR_DIR $ENV{PICOVDP_EMULATOR})
         else()
-            set(PICOVDP_EMULATOR_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../NodeJS/AC6502-EMULATOR)
+            set(PICOVDP_EMULATOR_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../AC6502-EMULATOR)
         endif()
         if(EXISTS ${PICOVDP_EMULATOR_DIR}/docs/VDP-SPEC.md)
             add_test(NAME spec_in_step

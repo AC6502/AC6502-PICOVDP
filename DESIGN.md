@@ -603,7 +603,7 @@ Behavior SPEC.md does not state, or did not when the plan was written.
 Appendix A — What Comes From pico9918
 -------------------------------------
 
-`/Users/acwright/Developer/C/pico9918`, MIT (firmware) — headers kept, and listed
+[pico9918](https://github.com/visrealm/pico9918), MIT (firmware) — headers kept, and listed
 in `THIRD_PARTY.md`.
 
 | pico9918 | Here | Changes |

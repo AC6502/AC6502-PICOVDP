@@ -12,9 +12,9 @@
 
 REPO     := $(abspath ../..)
 OUT      := $(REPO)/build/machine
-EMULATOR ?= $(abspath $(REPO)/../../NodeJS/AC6502-EMULATOR)
-DOCS     ?= $(abspath $(REPO)/../../NodeJS/AC6502-DOCS)
-ASM      ?= $(abspath $(REPO)/../../Assembly/AC6502-ASM)
+EMULATOR ?= $(abspath $(REPO)/../AC6502-EMULATOR)
+DOCS     ?= $(abspath $(REPO)/../AC6502-DOCS)
+ASM      ?= $(abspath $(REPO)/../AC6502-ASM)
 
 PRGS := probe bus vdp-modes vdp-layers graphics-1
 

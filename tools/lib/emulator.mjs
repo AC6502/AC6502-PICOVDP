@@ -1,6 +1,6 @@
 // Where AC6502-EMULATOR is, and what of it the tools load.
 //
-//   PICOVDP_EMULATOR   the emulator checkout, if not ../../NodeJS/AC6502-EMULATOR
+//   PICOVDP_EMULATOR   the emulator checkout, if not ../AC6502-EMULATOR
 //                      from this repository
 
 import { execFileSync } from 'node:child_process'
@@ -10,7 +10,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 export const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
-export const EMULATOR = resolve(process.env.PICOVDP_EMULATOR ?? join(REPO, '..', '..', 'NodeJS', 'AC6502-EMULATOR'))
+export const EMULATOR = resolve(process.env.PICOVDP_EMULATOR ?? join(REPO, '..', 'AC6502-EMULATOR'))
 /** The branch the oracle is pinned from: emulator VDP work lands on main since 3.0.0's merge. */
 export const EMULATOR_BRANCH = 'main'
 /** The card `fixtures.js` names with `vdp`; a fixture that names none boots on it. */
