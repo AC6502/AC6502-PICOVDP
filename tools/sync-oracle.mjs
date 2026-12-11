@@ -201,7 +201,7 @@ programs that produced them, from \`${manifest.emulator.branch}\` at
 - \`<fixture>/<checkpoint>.idx.bin\` — the frame as 76,800 palette indices, row-major. **The oracle**: compared exactly.
 - \`<fixture>/<checkpoint>.vram.bin\` — all 64 KB of VRAM at the checkpoint.
 - \`<fixture>/<checkpoint>.json\` — registers, mode, \`STAT0\`, VRAM hash, text grid.
-- \`<fixture>/<checkpoint>.png\` — the frame in colour, to look at.
+- \`<fixture>/<checkpoint>.png\` — the frame in color, to look at.
 - \`<fixture>/<fixture>.vdpt.gz\` — the fixture's port traffic, in [docs/TRACE.md](../../docs/TRACE.md)'s format, version ${manifest.traceFormat}.
 - \`manifest.json\` — the emulator commit, each checkpoint's class and settle point, and every file's SHA-256.
 

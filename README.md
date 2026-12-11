@@ -72,7 +72,7 @@ In an AC6502 ACE, at both 1 MHz and 2 MHz:
   card in a run, 2 µs apart at 2 MHz, and none was wrong.
 
 How the card was tested, on the desktop, on a test bench and in the ACE, is in
-[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+[docs/CONTRIBUTING.md](docs/CONTRIBUTING.md#checks).
 
 What you need
 -------------
@@ -144,8 +144,8 @@ Programming it
 More in this repository
 -----------------------
 
-- **[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md):** how the firmware was built and tested, the repository's layout,
-  and building it from source and running its tests.
+- **[docs/CONTRIBUTING.md](docs/CONTRIBUTING.md):** building the firmware from source, the repository's layout, and
+  how the card was tested and its tests are run.
 - **[DESIGN.md](DESIGN.md):** the rules the project follows, the architecture, the reference tests and the bench.
 - **[docs/BENCH.md](docs/BENCH.md)**, **[docs/TRACE.md](docs/TRACE.md)** and **[docs/DEBUGLINK.md](docs/DEBUGLINK.md):**
   the test bench, the format of the recorded port accesses, and the debug build's USB link.
