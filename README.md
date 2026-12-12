@@ -151,8 +151,7 @@ More in this repository
   the test bench, the format of the recorded port accesses, and the debug build's USB link.
 - **[docs/results/](docs/results/):** what each stage of the project measured and checked.
 
-AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org) and
-[the family in the docs](https://docs.ac6502.org/family/).
+AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org).
 
 Credits
 -------
