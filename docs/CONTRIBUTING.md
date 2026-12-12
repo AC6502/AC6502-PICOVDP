@@ -105,6 +105,47 @@ node tools/vdpctl.mjs fault core1                  # a HardFault; the record, fr
 
 `scenes` and `late` need the `host` preset built, for `vdp-scene`.
 
+### The compiler that built the release
+
+The released `picovdp-v1.0.0.uf2` was built with Arm GNU Toolchain 15.3.Rel1 and pico-sdk 2.1.1, the versions tested
+in the ACE. Built from the v1.0.0 sources with those versions, it comes out the same, byte for byte, but for the build
+date and the build ID. A newer toolchain gives different code: 16.2.Rel1 does. After a change to the code, test a new
+build on the card, and name its compiler here when it is released.
+
+To check it, on a Mac with Apple silicon, unpack the toolchain without installing it:
+
+```sh
+curl -fLO https://gitlab.arm.com/api/v4/projects/tooling%2Fgnu-toolchains-for-arm/packages/generic/gnu-toolchain/15.3.rel1/arm-gnu-toolchain-15.3.rel1-darwin-arm64-arm-none-eabi.pkg
+shasum -a 256 arm-gnu-toolchain-15.3.rel1-darwin-arm64-arm-none-eabi.pkg
+# 5fb58dc3bd6684e70a02bd1c654a6b91f044cda241eb3ae663a7b9170491d7b2
+pkgutil --expand-full arm-gnu-toolchain-15.3.rel1-darwin-arm64-arm-none-eabi.pkg ~/arm-15.3.rel1
+```
+
+Then build the release in a new clone, because a build folder keeps the compiler it was first configured with:
+
+```sh
+git clone https://github.com/AC6502/AC6502-PICOVDP.git picovdp-check
+cd picovdp-check
+git checkout 3ff9e0f && git checkout v1.0.0 -- .
+git submodule update --init
+git -C external/pico-sdk submodule update --init lib/tinyusb
+export PICO_TOOLCHAIN_PATH=~/arm-15.3.rel1/Payload
+export SOURCE_DATE_EPOCH=1790208000               # 2026-09-24, the release's build date
+cmake --preset pro-release && cmake --build --preset pro-release
+shasum -a 256 build/pro-release/firmware/picovdp.uf2
+# 0b74cd9875cbffc46de7ec48a9bb6e0d4a76a3e796d2563615e17e6bed94afd5
+```
+
+The build stamps two things into the image. The compiler reads the date from `SOURCE_DATE_EPOCH` when it is set. The
+build ID is the commit, with `-dirty` added when the files differ from it. v1.0.0 was built just before its own commit
+was made, so its ID is `3ff9e0f-dirty`, and the two checkouts above give the same one. Built from the tag itself the
+ID is `07c812e`, which is shorter. That moves the data after it, and thousands of bytes differ though the code is the
+same.
+
+To show that a change leaves the code alone (a corrected comment, say), commit it, build `pro-release` before and
+after it with the same toolchain and the same `SOURCE_DATE_EPOCH`, and compare the two images with `cmp -l`. Only the
+build ID's seven characters may differ.
+
 ## Files you don't edit by hand
 
 | Files | Made by |
