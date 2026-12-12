@@ -241,6 +241,9 @@ repository.
   byte copy, and `docs/SPEC.html` here is its printable rendering. A change to one is a change to all three, made in
   the same sitting. `node tools/check-spec.mjs` fails when the emulator's copy differs or the HTML names another
   draft.
+- **The docs are made from the spec.** AC6502-DOCS's pages on the card take their tables and drawings from `SPEC.md`.
+  After a change to it, follow *After a change to the video card's specification* in that repository's
+  [docs/CONTRIBUTING.md](https://github.com/AC6502/AC6502-DOCS/blob/main/docs/CONTRIBUTING.md#after-a-change-to-the-video-cards-specification).
 - **Debug features don't change behavior.** Snapshot, injection and statistics compile out of release builds, and a
   release build must reproduce the debug build's results.
 - **Measured beats estimated.** SPEC §18's figures are estimates until something measures them; a measurement goes

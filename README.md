@@ -9,7 +9,7 @@ AC6502-PICOVDP is new firmware for the [PICO9918 PRO](https://github.com/visreal
 the card into a video chip made for the AC6502 computers: 256 colors, two scrolling layers and 64 sprites, while
 programs written for the TMS9918A video chip still run.
 
-**[Website](https://ac6502.org/ace)** · **[Docs](https://docs.ac6502.org/assembly/video)** · **[Download](https://github.com/AC6502/AC6502-PICOVDP/releases/latest)**
+**[Website](https://ac6502.org/ace)** · **[Docs](https://docs.ac6502.org/picovdp)** · **[Download](https://github.com/AC6502/AC6502-PICOVDP/releases/latest)**
 
 What it does
 ------------
@@ -133,7 +133,9 @@ Programming it
 - **The [AC6502 Documentation](https://docs.ac6502.org/)** teaches
   the card step by step, starting from the text screen, in its chapters on
   [the screen](https://docs.ac6502.org/assembly/video) and
-  [the graphics modes](https://docs.ac6502.org/assembly/graphics).
+  [the graphics modes](https://docs.ac6502.org/assembly/graphics). It also has
+  [the whole card](https://docs.ac6502.org/picovdp): its memory, colors and
+  timing in pictures, and every register bit by bit.
 - **AC6502-EMULATOR's [docs/MIGRATING.md](https://github.com/AC6502/AC6502-EMULATOR/blob/main/docs/MIGRATING.md)**
   covers moving a TMS9918A program to this card.
 - **The emulator's [VDP Modes](https://github.com/AC6502/AC6502-EMULATOR/tree/main/samples/vdp-modes)
