@@ -144,10 +144,10 @@
     0,
     0
   ],
-  "vramSha256": "1910ce8285b19fee251f14aaa20305360b5e15b81066b8b3b945d2bc29f32a54",
+  "vramSha256": "e7a4afc674cd024b2126cc3a59f0da60430931730d7fd878635043c47e508278",
   "textGrid": [
     "  AC6502-PICOVDP  VMODE $1: TEXT MODE   ",
-    "  40 x 24 of 6 x 8, a colour per cell   ",
+    "   40 x 24 of 6 x 8, a color per cell   ",
     "\u0000☺☻♥♦♣♠•◘○◙♂♀♪♫☼►◄↕‼¶§▬↨↑↓→←∟↔▲▼ !\"#$%&'",
     "()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNO",
     "PQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvw",
